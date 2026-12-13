@@ -236,7 +236,7 @@ stk.gapWidth = 40; stk.y_axis.number_format = '0%'; stk.x_axis.scaling.orientati
 ct.add_chart(stk, 'H4')
 
 # ---------------- What_If
-wi = wb.create_sheet('What_If')
+wi = wb.create_sheet('Scenario_Analysis')
 title(wi, 'Scenario Analysis: Projected Effect of Higher First-Year Retention', 'Input cells are shaded yellow. Projections apply the regression slope estimated on the Benchmark sheet and are illustrative.')
 rows = [('Select university', 'Cincinnati', None, True),
         ('Retention improvement (percentage points)', 2, '0.0', True),
@@ -262,7 +262,7 @@ dv1 = DataValidation(type='list', formula1=f'=Benchmark!$A${FIRST}:$A${LAST}', a
 dv2 = DataValidation(type='decimal', operator='between', formula1='0', formula2='10'); wi.add_data_validation(dv2); dv2.add('C6')
 
 # ---------------- QA_Checks
-qa = wb.create_sheet('QA_Checks')
+qa = wb.create_sheet('Data_Validation')
 title(qa, 'Data Quality Assurance', 'Automated validation checks applied to the source tables prior to analysis and reporting.')
 header(qa, 4, ['Check','Result','Expected','Status'])
 checks = [
@@ -381,7 +381,7 @@ lines = [
  ('Recommendation 2', '="Align advising and first-year support capacity with enrollment growth, and monitor second- and third-year persistence for the Fall 2022–2024 cohorts."'),
  ('Recommendation 3', '="Report five- and six-year graduation rates alongside the four-year rate in peer benchmarks and governance reporting, particularly for co-op programs."'),
  ('Recommendation 4', '="Examine completion gaps by student population using unit-record data, and review practices at peer institutions with the smallest gaps (Miami, Ohio State)."'),
- ('Scenario', f'=What_If!E12'),
+ ('Scenario', f'=Scenario_Analysis!E12'),
 ]
 r = 4
 for lab, fm in lines:
@@ -660,7 +660,7 @@ sections = [
  ('Data sources', 'Integrated Postsecondary Education Data System (IPEDS), National Center for Education Statistics. Complete Data Files: HD2023 (institutional characteristics), EF2018D–EF2024D (Fall Enrollment, Part D) and DRVGR2021–DRVGR2024 (derived graduation rates). Revised (_rv) files were used where available.'),
  ('Scope', 'Thirteen Ohio public four-year main campuses enrolling first-time undergraduates. Northeast Ohio Medical University (graduate and professional programs only) and regional or branch campuses are excluded. Retention covers the Fall 2017–Fall 2023 cohorts; graduation covers the Fall 2015–Fall 2018 cohorts.'),
  ('Methodology', '(1) Extraction of the peer group from the IPEDS institution directory. (2) Consolidation of annual files into institution-by-year tables, with report years aligned to entering cohorts. (3) Automated validation, including recalculation of each published retention rate from its numerator and denominator and reconciliation of the clean tables with the raw extracts. (4) Benchmarking, cohort-weighted state averages, rank analysis and an ordinary least squares model of six-year graduation on first-year retention. (5) Supplementary analyses of attrition timing, model residuals, enrollment concentration and growth.'),
- ('Workbook structure', 'Dashboard: interactive summary for a selected institution. Findings: principal findings and recommendations. Insights: supplementary analyses. Visual_Analysis: bubble chart, cohort-flow chart and rank-shift chart. Benchmark: peer comparison and regression model. Retention_Trend: retention by cohort. Completion_Timing: time-to-degree distribution. What_If: scenario analysis. QA_Checks: validation results. Data_Retention and Data_Graduation: analysis tables. Raw_IPEDS_Retention and Raw_IPEDS_Graduation: original extracts. Institutions and Data_Dictionary: reference tables.'),
+ ('Workbook structure', 'Dashboard: interactive summary for a selected institution. Findings: principal findings and recommendations. Insights: supplementary analyses. Visual_Analysis: bubble chart, cohort-flow chart and rank-shift chart. Benchmark: peer comparison and regression model. Retention_Trend: retention by cohort. Completion_Timing: time-to-degree distribution. Scenario_Analysis: projected effect of higher retention. Data_Validation: automated quality checks. Data_Retention and Data_Graduation: analysis tables. Raw_IPEDS_Retention and Raw_IPEDS_Graduation: original extracts. Institutions and Data_Dictionary: reference tables.'),
  ('Conventions', 'Blue text indicates values transcribed from IPEDS; black text indicates calculated fields; yellow shading indicates user inputs. Rates are expressed as percentages; differences are expressed in percentage points.'),
  ('Limitations', 'IPEDS graduation rates cover first-time, full-time students only and exclude transfer and part-time students. Results are aggregate and descriptive; the regression describes an institution-level association and does not support causal or student-level inference. Small cohorts may vary from year to year.'),
  ('Companion materials', 'Web dashboard and reproducible Python/SQL notebook: https://aaquil10.github.io/portfolio/ir-dashboard/'),
@@ -674,7 +674,7 @@ rm.column_dimensions['A'].width = 22; rm.column_dimensions['B'].width = 120
 for ws in wb.worksheets:
     ws.page_setup.orientation = 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True; ws.print_options.horizontalCentered = True
-order = ['Overview','Dashboard','Findings','Insights','Visual_Analysis','Benchmark','Retention_Trend','Completion_Timing','What_If','QA_Checks','Data_Retention','Data_Graduation','Raw_IPEDS_Retention','Raw_IPEDS_Graduation','Institutions','Data_Dictionary']
+order = ['Overview','Dashboard','Findings','Insights','Visual_Analysis','Benchmark','Retention_Trend','Completion_Timing','Scenario_Analysis','Data_Validation','Data_Retention','Data_Graduation','Raw_IPEDS_Retention','Raw_IPEDS_Graduation','Institutions','Data_Dictionary']
 wb._sheets = [wb[n] for n in order]
 wb.active = 1
 for ws in wb.worksheets: ws.sheet_view.tabSelected = (ws.title == 'Dashboard')
