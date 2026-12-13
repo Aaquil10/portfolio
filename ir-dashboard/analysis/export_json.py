@@ -15,6 +15,7 @@ out['grad']={s:{int(y)-6:{v:(None if pd.isna(row[k]) else float(row[k])) for k,v
 m=r[r.year==2018].set_index('short').RET_PCF.to_frame().join(g[g.year==2023].set_index('short').GBA6RTT)
 b=np.polyfit(m.RET_PCF,m.GBA6RTT,1); rr=np.corrcoef(m.RET_PCF,m.GBA6RTT)[0,1]
 out['fit']={'slope':round(b[0],3),'intercept':round(b[1],3),'r':round(rr,3),'r2':round(rr**2,3)}
+out['geo']={s:[round(lo,4),round(la,4)] for s,la,lo in zip(i.short,i.LATITUDE,i.LONGITUD)}
 out['qa']=json.load(open(f'{D}/qa_checks.json'))
 json.dump(out,open(f'{D}/dashboard_data.json','w'))
 print(out['fit'], out['retention_state'], out['cohort_state'])
