@@ -650,7 +650,7 @@ va.add_chart(bp, f'A{KL+2}')
 widths(va, {'A':30,'B':16,'C':14,'D':14,'E':14})
 
 # ---------------- Read_Me (formal)
-rm = wb.create_sheet('Read_Me')
+rm = wb.create_sheet('Overview')
 rm.sheet_view.showGridLines = False
 rm['A1'] = 'Student Success Benchmarking: Ohio Public Universities'; rm['A1'].font = font(size=16, bold=True, color='1F4A3A'); rm.row_dimensions[1].height = 26
 rm['A2'] = 'Institutional Research Analytical Workbook'; rm['A2'].font = font(size=11, italic=True, color='435549')
@@ -674,7 +674,7 @@ rm.column_dimensions['A'].width = 22; rm.column_dimensions['B'].width = 120
 for ws in wb.worksheets:
     ws.page_setup.orientation = 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True; ws.print_options.horizontalCentered = True
-order = ['Read_Me','Dashboard','Findings','Insights','Visual_Analysis','Benchmark','Retention_Trend','Completion_Timing','What_If','QA_Checks','Data_Retention','Data_Graduation','Raw_IPEDS_Retention','Raw_IPEDS_Graduation','Institutions','Data_Dictionary']
+order = ['Overview','Dashboard','Findings','Insights','Visual_Analysis','Benchmark','Retention_Trend','Completion_Timing','What_If','QA_Checks','Data_Retention','Data_Graduation','Raw_IPEDS_Retention','Raw_IPEDS_Graduation','Institutions','Data_Dictionary']
 wb._sheets = [wb[n] for n in order]
 wb.active = 1
 for ws in wb.worksheets: ws.sheet_view.tabSelected = (ws.title == 'Dashboard')
