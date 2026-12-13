@@ -312,6 +312,7 @@ footer span{background:linear-gradient(135deg,var(--green),var(--blue));-webkit-
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
+    <li><a href="#ir-benchmark">IR Benchmark</a></li>
     <li><a href="#case-study">Case Study</a></li>
     <li><a href="#ai-demo">AI Demo</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -331,6 +332,7 @@ footer span{background:linear-gradient(135deg,var(--green),var(--blue));-webkit-
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about" onclick="closeMenu()">About</a>
   <a href="#research" onclick="closeMenu()">Research</a>
+  <a href="#ir-benchmark" onclick="closeMenu()">IR Benchmark</a>
   <a href="#case-study" onclick="closeMenu()">Case Study</a>
   <a href="#ai-demo" onclick="closeMenu()">AI Demo</a>
   <a href="#projects" onclick="closeMenu()">Projects</a>
@@ -428,6 +430,31 @@ footer span{background:linear-gradient(135deg,var(--green),var(--blue));-webkit-
       </div>
       <a href="research_deepdive.html" class="btn-p" style="font-size:0.82rem;padding:0.65rem 1.4rem;white-space:nowrap">View Technical Deep Dive →</a>
     </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IR BENCHMARK CASE STUDY -->
+<section id="ir-benchmark">
+  <div class="s-label">// Featured — IR Case Study</div>
+  <h2 class="s-title">Student Success Benchmarking: Ohio's Public Universities</h2>
+  <p class="s-sub">An institutional research case study built from federal IPEDS data: first-year retention, 4/5/6-year graduation and Pell completion gaps across Ohio's 13 public universities, with findings and recommendations written for university leadership. Interactive charts include an Ohio map, a student-flow diagram and a rank-shift chart.</p>
+
+  <div class="cs-stats">
+    <div class="card cs-stat"><span class="cs-num">r = 0.99</span><span class="cs-lbl">First-year retention vs. six-year graduation, same cohort</span></div>
+    <div class="card cs-stat"><span class="cs-num">117</span><span class="cs-lbl">Institution-year records validated · 0 errors</span></div>
+    <div class="card cs-stat"><span class="cs-num">+28 pts</span><span class="cs-lbl">UC's year-five graduation gain, largest in Ohio</span></div>
+    <div class="card cs-stat"><span class="cs-num">13</span><span class="cs-lbl">Universities benchmarked, Fall 2015–2023 cohorts</span></div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem">
+    <div style="margin-bottom:0.8rem"><span class="tag tag-b">Python</span><span class="tag tag-g">SQL</span><span class="tag tag-p">IPEDS</span><span class="tag tag-b">JavaScript / SVG</span><span class="tag tag-g">Higher Ed KPIs</span></div>
+    <div class="proj-desc"><strong style="color:var(--text)">Approach:</strong> filtered 6,163 institutions to Ohio's public main campuses, aligned report years to entering cohorts so the same students are compared across files, and validated every record, including recalculating published retention rates from raw counts. <strong style="color:var(--text)">Findings:</strong> retention is the strongest early signal of completion; UC grew its entering class 29% while holding retention at 86–88%; four-year rates understate completion at co-op institutions.</div>
+  </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="ir-dashboard/" class="btn-p">Open the Case Study →</a>
+    <a href="https://github.com/aaquil10/portfolio/blob/main/ir-dashboard/analysis.ipynb" target="_blank" class="btn-o">View Analysis Notebook</a>
   </div>
 </section>
 
