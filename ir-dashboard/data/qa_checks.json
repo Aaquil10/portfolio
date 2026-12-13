@@ -1,0 +1,20 @@
+{
+ "retention_rows": 78,
+ "grad_rows": 39,
+ "retention_missing": 0,
+ "grad_missing": 0,
+ "retention_recalc_mismatch_gt1pt": 0,
+ "range_ok": true,
+ "dup_keys": 0,
+ "files": [
+  "ef2018d_rv.csv: 13 of 13 institutions",
+  "ef2019d_rv.csv: 13 of 13 institutions",
+  "ef2020d_rv.csv: 13 of 13 institutions",
+  "ef2021d_rv.csv: 13 of 13 institutions",
+  "ef2022d_rv.csv: 13 of 13 institutions",
+  "ef2023d.csv: 13 of 13 institutions",
+  "drvgr2021_rv.csv: 13 of 13 institutions",
+  "drvgr2022_rv.csv: 13 of 13 institutions",
+  "drvgr2023.csv: 13 of 13 institutions"
+ ]
+}
