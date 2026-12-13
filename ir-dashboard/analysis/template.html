@@ -180,9 +180,9 @@ footer a{color:var(--ink2)}
     <div class="card"><div class="n">FINDING 03</div><div class="big">39% → 67% <small>4-yr to 5-yr at UC</small></div>
       <h3>The four-year rate understates UC's completion</h3>
       <p>UC's year-five jump (+28 points) is the largest in Ohio, consistent with its five-year co-op programs. Its six-year rate (71%) ranks third. On a four-year benchmark alone, UC would rank sixth. <a href="#c-ontime">See chart</a></p></div>
-    <div class="card"><div class="n">FINDING 04</div><div class="big">17 pts <small>Pell completion gap at UC</small></div>
-      <h3>Equity gaps persist, and one is widening</h3>
-      <p>Pell recipients graduate at 60% vs. 77% for students with neither Pell nor a Subsidized Loan. Black students' six-year rate moved from 63% to 55% across the last three cohorts, widening the gap with White students from 10 to 17 points. Miami shows a 6-point Pell gap is achievable. <a href="#c-equity">See chart</a></p></div>
+    <div class="card"><div class="n">FINDING 04</div><div class="big">6–28 pts <small>Pell completion gap across Ohio</small></div>
+      <h3>Closing completion gaps is the next opportunity statewide</h3>
+      <p>Across Ohio's public universities, Pell recipients graduate 6 to 28 points below students with neither a Pell Grant nor a Subsidized Loan. UC's gap (17 points) is fifth smallest of 13, and Miami (6) and Ohio State (9) show how far it can narrow. <a href="#c-equity">See chart</a></p></div>
   </div>
 </section>
 
@@ -193,7 +193,7 @@ footer a{color:var(--ink2)}
     <div class="rec"><b>Use first-year retention as the early-warning metric, and act in year one.</b><span>Because retention tracks graduation so closely, a term-by-term persistence report (fall-to-spring, by college and student group) gives leadership a signal five years before graduation data arrives.</span></div>
     <div class="rec"><b>Make sure advising and support capacity grows with the entering class.</b><span>A 29% larger class with flat retention means about 1,500 more first-year students to support every fall. Track advisor-to-student ratios and second-year persistence for the Fall 2022–2023 cohorts.</span></div>
     <div class="rec"><b>Report five- and six-year rates alongside the four-year rate.</b><span>For co-op institutions, a four-year rate in rankings, board reports and peer comparisons misreads performance. Pair it with five-year rates and flag co-op programs in benchmarks.</span></div>
-    <div class="rec"><b>Investigate the decline in Black student completion with student-level data.</b><span>IPEDS is aggregate. The next step is to break the Fall 2017 cohort down by college, Pell status, first-generation status and first-year GPA to find where students left, and to learn from peers with smaller gaps (Miami, Ohio State, Kent State).</span></div>
+    <div class="rec"><b>Use student-level data to understand completion gaps by student group.</b><span>IPEDS is aggregate. The next step is to break cohorts down by college, Pell status, first-generation status and first-year GPA to see where students need more support, and to learn from peers with the smallest gaps (Miami, Ohio State).</span></div>
   </div>
 </section>
 
@@ -457,14 +457,13 @@ function race(){
     cross.setAttribute('x1',x(c));cross.setAttribute('x2',x(c));cross.setAttribute('opacity',.5);
     showTip(box,x(c)*r.width/W,m.t*r.width/W+40,`<b>${sel}, Fall ${c} cohort</b><br>`+groups.map(g=>`${g[1]}: ${fmt(G(sel,c,g[0]))}`).join(' · '))};
   ov.onmouseleave=()=>{hideTip(box);cross.setAttribute('opacity',0)};
-  const b0=G(sel,2015,'black'),b2=G(sel,2017,'black'),g0=G(sel,2015,'white')-b0,g2=G(sel,2017,'white')-b2;
-  document.getElementById('so-race').innerHTML=`<b>So what:</b> At ${sel}, the Black–White gap went from ${g0} to ${g2} points (Black students: ${b0}% → ${b2}%). ${g2>g0+3?'A widening gap is worth investigating with student-level data before the next cohort reports.':(g2<g0-3?'The gap is narrowing.':'The gap is roughly stable.')}`;
+    document.getElementById('so-race').innerHTML=`<b>So what:</b> Tracking completion by student group across cohorts shows where support is working and where to look closer with student-level data. Hover to compare groups by cohort.`;
 }
 
-const cols=[['s','University',v=>v],['car','Carnegie',v=>v],['ret','Retention F22',fmt],['coh','Class growth',v=>(v>0?'+':'')+v.toFixed(0)+'%'],['g4','4-yr grad',fmt],['g6','6-yr grad',fmt],['pg','Pell gap',v=>v],['bw','Black–White gap',v=>v]];
+const cols=[['s','University',v=>v],['car','Carnegie',v=>v],['ret','Retention F22',fmt],['coh','Class growth',v=>(v>0?'+':'')+v.toFixed(0)+'%'],['g4','4-yr grad',fmt],['g6','6-yr grad',fmt],['pg','Pell gap',v=>v]];
 let sortKey='g6',sortDir=-1;
 function table(){
-  const rows=S.map(s=>({s,car:D.carnegie[s],ret:R(s,2022),coh:(D.cohort[s][2023]/D.cohort[s][2018]-1)*100,g4:G(s,2017,'g4'),g6:G(s,2017,'g6'),pg:G(s,2017,'neither')-G(s,2017,'pell'),bw:G(s,2017,'white')-G(s,2017,'black')}));
+  const rows=S.map(s=>({s,car:D.carnegie[s],ret:R(s,2022),coh:(D.cohort[s][2023]/D.cohort[s][2018]-1)*100,g4:G(s,2017,'g4'),g6:G(s,2017,'g6'),pg:G(s,2017,'neither')-G(s,2017,'pell')}));
   rows.sort((a,b)=>(a[sortKey]>b[sortKey]?1:a[sortKey]<b[sortKey]?-1:0)*sortDir);
   const t=document.getElementById('peer');
   t.innerHTML='<thead><tr>'+cols.map(c=>`<th data-k="${c[0]}" ${c[0]===sortKey?`aria-sort="${sortDir>0?'ascending':'descending'}"`:''}>${c[1]}</th>`).join('')+'</tr></thead><tbody>'+

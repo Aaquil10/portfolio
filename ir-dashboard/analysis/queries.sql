@@ -25,7 +25,7 @@ WHERE r.year = 2018 AND g.year = 2023 ORDER BY grad6_fall2017_cohort DESC;
 SELECT short, GBA4RTT AS grad4, GBA6RTT AS grad6, GBA6RTT - GBA4RTT AS gap_pts
 FROM graduation WHERE year = 2023 ORDER BY gap_pts DESC;
 
--- Q5. Equity gaps, Fall 2017 cohort: Pell vs. neither Pell nor Subsidized Loan, and Black vs. White
+-- Q5. Equity gaps, Fall 2017 cohort: Pell vs. neither Pell nor Subsidized Loan
 SELECT short, PGBA6RT AS pell, NRBA6RT AS no_pell_no_loan, NRBA6RT - PGBA6RT AS pell_gap,
-       GBA6RTWH AS white, GBA6RTBK AS black, GBA6RTWH - GBA6RTBK AS black_white_gap
+       GBA6RTT AS grad6
 FROM graduation WHERE year = 2023 ORDER BY pell_gap DESC;
