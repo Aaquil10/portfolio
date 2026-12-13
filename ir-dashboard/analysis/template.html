@@ -135,7 +135,7 @@ footer a{color:var(--ink2)}
       <h1>Student Success Benchmarking: Ohio's Public Universities</h1>
       <p class="lede">How do Ohio's 13 public universities compare on first-year retention and graduation, which early signal best predicts completion, and where do completion gaps remain? An analysis of federal IPEDS data, written for university leadership.</p>
       <div class="meta">
-        <span class="chip">13 universities</span><span class="chip">Fall 2015–2023 cohorts</span><span class="chip">IPEDS (NCES)</span><span class="chip">Python · SQL · JavaScript</span>
+        <span class="chip">13 universities</span><span class="chip">Fall 2015–2024 cohorts</span><span class="chip">IPEDS (NCES)</span><span class="chip">Python · SQL · JavaScript</span>
       </div>
     </div>
   </div>
@@ -157,10 +157,10 @@ footer a{color:var(--ink2)}
   <h2>How I did it</h2>
   <p class="sub">The workflow behind every number on this page. The full analysis, with code and outputs, is in the notebook.</p>
   <div class="steps">
-    <div class="step"><div class="k">STEP 1 · ACQUIRE</div><h3>Pull federal data</h3><p>Downloaded 13 IPEDS files from the NCES Data Center: institution directory, six years of retention, three years of graduation rates.</p><div class="t"><span>IPEDS</span><span>NCES</span></div></div>
+    <div class="step"><div class="k">STEP 1 · ACQUIRE</div><h3>Pull federal data</h3><p>Downloaded 15 IPEDS files from the NCES Data Center: institution directory, seven years of retention, four years of graduation rates, through the latest 2024 release.</p><div class="t"><span>IPEDS</span><span>NCES</span></div></div>
     <div class="step"><div class="k">STEP 2 · SCOPE</div><h3>Define the peer set</h3><p>Filtered 6,163 U.S. institutions to Ohio, public, 4-year (47 records), then to the 13 main-campus universities with first-time undergraduates.</p><div class="t"><span>pandas</span></div></div>
     <div class="step"><div class="k">STEP 3 · CLEAN</div><h3>Reshape &amp; align cohorts</h3><p>Stacked the yearly files into tidy institution × year tables and aligned report years to entering cohorts, so the same students are compared across files.</p><div class="t"><span>Python</span><span>pandas</span></div></div>
-    <div class="step"><div class="k">STEP 4 · VALIDATE</div><h3>Data-quality checks</h3><p>Completeness, duplicate keys and valid ranges, plus each published retention rate recalculated from its raw counts. All 117 records passed.</p><div class="t"><span>QA</span><span>pandas</span></div></div>
+    <div class="step"><div class="k">STEP 4 · VALIDATE</div><h3>Data-quality checks</h3><p>Completeness, duplicate keys and valid ranges, plus each published retention rate recalculated from its raw counts. All 143 records passed.</p><div class="t"><span>QA</span><span>pandas</span></div></div>
     <div class="step"><div class="k">STEP 5 · ANALYZE</div><h3>Benchmark &amp; model</h3><p>Weighted state rates, cohort growth, 4/5/6-year completion, equity gaps and a cohort-matched regression of graduation on retention. Results cross-checked in SQL.</p><div class="t"><span>SQL</span><span>NumPy</span><span>regression</span></div></div>
     <div class="step"><div class="k">STEP 6 · COMMUNICATE</div><h3>Findings for leadership</h3><p>Turned results into findings, recommendations and interactive charts, with every number traceable to source code and data.</p><div class="t"><span>JavaScript</span><span>SVG</span><span>data viz</span></div></div>
   </div>
@@ -171,18 +171,18 @@ footer a{color:var(--ink2)}
   <h2>Key findings</h2>
   <p class="sub">Each finding links to the chart that supports it.</p>
   <div class="findings">
-    <div class="card"><div class="n">FINDING 01</div><div class="big">r = 0.99</div>
+    <div class="card"><div class="n">FINDING 01</div><div class="big">r = 0.97</div>
       <h3>First-year retention is the strongest early signal of graduation</h3>
-      <p>Following the same Fall 2017 students at all 13 universities, first-year retention explains 97% of the variation in six-year graduation. Each additional point of retention lines up with about 1.5 points of graduation. <a href="#c-scatter">See chart</a></p></div>
-    <div class="card"><div class="n">FINDING 02</div><div class="big">+29% <small>entering class at UC</small></div>
-      <h3>UC grew fastest in Ohio while keeping retention at 86–88%</h3>
-      <p>UC's first-time, full-time class grew from 5,291 (Fall 2018) to 6,842 (Fall 2023), the largest growth in the state, while Ohio's public universities combined fell 4%. Retention held at 86–88%, third in Ohio behind Ohio State and Miami. <a href="#c-cohort">See chart</a></p></div>
-    <div class="card"><div class="n">FINDING 03</div><div class="big">39% → 67% <small>4-yr to 5-yr at UC</small></div>
+      <p>Following the same Fall 2018 students at all 13 universities, first-year retention explains 95% of the variation in six-year graduation (r = 0.99 for the Fall 2017 cohort). Each additional point of retention lines up with about 1.3 points of graduation. <a href="#c-scatter">See chart</a></p></div>
+    <div class="card"><div class="n">FINDING 02</div><div class="big">+23% <small>entering class at UC</small></div>
+      <h3>UC grew fastest in Ohio while keeping retention at 85–88%</h3>
+      <p>UC's first-time, full-time class grew from 5,291 (Fall 2018) to 6,514 (Fall 2024), peaking at 6,842 in Fall 2023. That is the largest growth in the state, while Ohio's public universities combined were flat (+0.2%). Retention held at 85–88%, third in Ohio behind Ohio State and Miami. <a href="#c-cohort">See chart</a></p></div>
+    <div class="card"><div class="n">FINDING 03</div><div class="big">42% → 71% <small>4-yr to 5-yr at UC</small></div>
       <h3>The four-year rate understates UC's completion</h3>
-      <p>UC's year-five jump (+28 points) is the largest in Ohio, consistent with its five-year co-op programs. Its six-year rate (71%) ranks third. On a four-year benchmark alone, UC would rank sixth. <a href="#c-ontime">See chart</a></p></div>
-    <div class="card"><div class="n">FINDING 04</div><div class="big">6–28 pts <small>Pell completion gap across Ohio</small></div>
+      <p>UC's year-five jump (+29 points, Fall 2018 cohort) is the largest in Ohio, consistent with its five-year co-op programs. Its six-year rate (75%) ranks third. On a four-year benchmark alone, UC would rank sixth. <a href="#c-ontime">See chart</a></p></div>
+    <div class="card"><div class="n">FINDING 04</div><div class="big">9–29 pts <small>Pell completion gap across Ohio</small></div>
       <h3>Closing completion gaps is the next opportunity statewide</h3>
-      <p>Across Ohio's public universities, Pell recipients graduate 6 to 28 points below students with neither a Pell Grant nor a Subsidized Loan. UC's gap (17 points) is fifth smallest of 13, and Miami (6) and Ohio State (9) show how far it can narrow. <a href="#c-equity">See chart</a></p></div>
+      <p>Across Ohio's public universities, Pell recipients graduate 9 to 29 points below students with neither a Pell Grant nor a Subsidized Loan (Fall 2018 cohort). UC's gap narrowed from 17 to 15 points, now fourth smallest of 13, as Pell completion rose from 60% to 65%. Miami (9) and Ohio State (10) show how far it can narrow. <a href="#c-equity">See chart</a></p></div>
   </div>
 </section>
 
@@ -191,7 +191,7 @@ footer a{color:var(--ink2)}
   <p class="sub">What I would bring to an IR or enrollment management meeting, based on these results.</p>
   <div class="recs">
     <div class="rec"><b>Use first-year retention as the early-warning metric, and act in year one.</b><span>Because retention tracks graduation so closely, a term-by-term persistence report (fall-to-spring, by college and student group) gives leadership a signal five years before graduation data arrives. Under Ohio's State Share of Instruction (SSI) formula, which funds course and degree completions, every retained student also protects state funding.</span></div>
-    <div class="rec"><b>Make sure advising and support capacity grows with the entering class.</b><span>A 29% larger class with flat retention means about 1,500 more first-year students to support every fall. Track advisor-to-student ratios and second-year persistence for the Fall 2022–2023 cohorts.</span></div>
+    <div class="rec"><b>Make sure advising and support capacity grows with the entering class.</b><span>A 23% larger class with steady retention means about 1,200 more first-year students to support every fall. Track advisor-to-student ratios and second-year persistence for the Fall 2022–2024 cohorts.</span></div>
     <div class="rec"><b>Report five- and six-year rates alongside the four-year rate.</b><span>For co-op institutions, a four-year rate in rankings, board reports and peer comparisons misreads performance. Pair it with five-year rates and flag co-op programs in benchmarks.</span></div>
     <div class="rec"><b>Use student-level data to understand completion gaps by student group.</b><span>IPEDS is aggregate. The next step is to break cohorts down by college, Pell status, first-generation status and first-year GPA to see where students need more support, and to learn from peers with the smallest gaps (Miami, Ohio State).</span></div>
   </div>
@@ -210,22 +210,22 @@ footer a{color:var(--ink2)}
   <div class="grid2">
     <div class="panel" id="c-map">
       <h3>Ohio at a glance: size, location and retention</h3>
-      <p class="cap">Bubble size = Fall 2023 entering class. Color = first-year retention (Fall 2022 cohort). Hover or click a bubble.</p>
+      <p class="cap">Bubble size = Fall 2024 entering class. Color = first-year retention (Fall 2023 cohort). Hover or click a bubble.</p>
       <div class="legend" id="map-legend"></div>
       <div class="chart" id="map"></div>
       <div class="so" id="so-map"></div>
     </div>
     <div class="panel" id="c-flow">
       <h3>Where 100 entering students end up</h3>
-      <p class="cap">Selected university, Fall 2017 cohort, from first-year retention to bachelor's completion within six years.</p>
+      <p class="cap">Selected university, Fall 2018 cohort, from first-year retention to bachelor's completion within six years.</p>
       <div class="chart" id="flow"></div>
       <div class="so" id="so-flow"></div>
     </div>
   </div>
 
   <div class="panel" id="c-scatter">
-    <h3>First-year retention vs. six-year graduation, same students (Fall 2017 cohort)</h3>
-    <p class="cap">Each dot is a university, colored by research classification. Retention is measured in Fall 2018, and graduation for the same cohort by 2023. This is an institution-level (ecological) comparison of 13 universities, not a student-level prediction model.</p>
+    <h3>First-year retention vs. six-year graduation, same students (Fall 2018 cohort)</h3>
+    <p class="cap">Each dot is a university, colored by research classification. Retention is measured in Fall 2019, and graduation for the same cohort by 2024. This is an institution-level (ecological) comparison of 13 universities, not a student-level prediction model.</p>
     <div class="legend"><span><i style="background:#257de0"></i>R1 (very high research)</span><span><i style="background:#00b894"></i>R2 (high research)</span><span><i style="background:#f47230"></i>Master's / other</span><span><i style="background:var(--surface);border:2.5px solid var(--ink);width:12px;height:12px"></i><span class="selname"></span></span><span><i class="dash"></i>Linear fit</span></div>
     <div class="chart" id="scatter"></div>
     <div class="so" id="so-scatter"></div>
@@ -233,7 +233,7 @@ footer a{color:var(--ink2)}
 
   <div class="panel" id="c-trend">
     <h3>First-year retention heatmap, by entering cohort</h3>
-    <p class="cap">Darker = higher retention. Rows are sorted by the Fall 2022 rate. The bottom row is the cohort-weighted Ohio rate.</p>
+    <p class="cap">Darker = higher retention. Rows are sorted by the Fall 2023 rate. The bottom row is the cohort-weighted Ohio rate.</p>
     <div class="legend" id="heat-legend"></div>
     <div class="chart" id="heat"></div>
     <div class="so" id="so-trend"></div>
@@ -241,7 +241,7 @@ footer a{color:var(--ink2)}
 
   <div class="grid2">
     <div class="panel" id="c-cohort">
-      <h3>Change in entering class size, Fall 2018 → Fall 2023</h3>
+      <h3>Change in entering class size, Fall 2018 → Fall 2024</h3>
       <p class="cap">First-time, full-time degree-seeking undergraduates.</p>
       <div class="legend"><span><i style="background:#257de0"></i>Grew</span><span><i style="background:#e8590c"></i>Shrank</span><span><i class="dash"></i>Ohio total</span></div>
       <div class="chart" id="cohort"></div>
@@ -249,7 +249,7 @@ footer a{color:var(--ink2)}
     </div>
     <div class="panel" id="c-ontime">
       <h3>Rank shift: who climbs when time-to-degree is counted fairly</h3>
-      <p class="cap">Ohio rank on bachelor's completion within 4, 5 and 6 years (Fall 2017 cohort). Blue = climbs, orange = drops, gray = holds.</p>
+      <p class="cap">Ohio rank on bachelor's completion within 4, 5 and 6 years (Fall 2018 cohort). Blue = climbs, orange = drops, gray = holds.</p>
       <div class="chart" id="ontime"></div>
       <div class="so" id="so-ontime"></div>
     </div>
@@ -258,14 +258,14 @@ footer a{color:var(--ink2)}
   <div class="grid2" id="c-equity">
     <div class="panel">
       <h3>Six-year graduation: Pell recipients vs. neither Pell nor Subsidized Loan</h3>
-      <p class="cap">Fall 2017 cohort, sorted by gap (largest at top). The right column shows the gap in points.</p>
+      <p class="cap">Fall 2018 cohort, sorted by gap (largest at top). The right column shows the gap in points.</p>
       <div class="legend"><span><i style="background:#257de0"></i>Pell recipients</span><span><i style="background:#f47230"></i>Neither Pell nor Sub. Loan</span></div>
       <div class="chart" id="pell"></div>
       <div class="so" id="so-pell"></div>
     </div>
     <div class="panel">
       <h3>Six-year graduation by race/ethnicity, last three cohorts</h3>
-      <p class="cap">Selected university, Fall 2015–2017 entering cohorts.</p>
+      <p class="cap">Selected university, Fall 2015–2018 entering cohorts.</p>
       <div class="legend" id="race-legend"></div>
       <div class="chart" id="race"></div>
       <div class="so" id="so-race"></div>
@@ -275,7 +275,7 @@ footer a{color:var(--ink2)}
 
 <section id="table">
   <h2>Peer comparison table</h2>
-  <p class="sub">Click any column to sort. Retention is for the Fall 2022 cohort, class growth is Fall 2018 → Fall 2023, and graduation rates and gaps (in percentage points) are for the Fall 2017 cohort.</p>
+  <p class="sub">Click any column to sort. Retention is for the Fall 2023 cohort, class growth is Fall 2018 → Fall 2024, and graduation rates and gaps (in percentage points) are for the Fall 2018 cohort.</p>
   <div class="panel"><div class="tablewrap"><table id="peer"></table></div></div>
 </section>
 
@@ -285,17 +285,17 @@ footer a{color:var(--ink2)}
   <div class="qa" id="qa"></div>
   <div class="notes">
     <div class="panel"><h3>Sources &amp; definitions</h3><ul>
-      <li><b>Retention:</b> IPEDS Fall Enrollment Part D (EF2018D–EF2023D), full-time first-year retention rate. Entering fall = report year − 1.</li>
-      <li><b>Graduation:</b> IPEDS derived Graduation Rates (DRVGR2021–2023), bachelor's-seeking cohort, completion within 4, 5 and 6 years (100/125/150% of normal time). Entering fall = report year − 6.</li>
+      <li><b>Retention:</b> IPEDS Fall Enrollment Part D (EF2018D–EF2024D), full-time first-year retention rate. Entering fall = report year − 1.</li>
+      <li><b>Graduation:</b> IPEDS derived Graduation Rates (DRVGR2021–2024), bachelor's-seeking cohort, completion within 4, 5 and 6 years (100/125/150% of normal time). Entering fall = report year − 6.</li>
       <li><b>Pell comparison:</b> Pell recipients vs. students who received neither a Pell Grant nor a Subsidized Direct Loan, the federal low-income proxy.</li>
       <li><b>Institutions:</b> IPEDS HD2023, Ohio, Sector 1 (public, 4-year), main campuses only. Regional and branch campuses are excluded.</li>
       <li><b>Revised data:</b> NCES revised files (<code>_rv</code>) are used wherever they exist.</li>
-      <li><b>Cross-check with UC's published figures:</b> UC's 2024 Completion Plan reports six-year rates of 73.0%, 72.1% and 71.5% for the Fall 2015–2017 cohorts and 85.7% retention for the Fall 2022 cohort. IPEDS shows 72%, 72%, 71% and 86%. The small differences come from IPEDS rounding to whole percentages and from cohort definitions (IPEDS bachelor's-seeking vs. UC all degree-seeking at Clifton).</li>
+      <li><b>Cross-check with UC's published figures:</b> UC's 2024 Completion Plan reports six-year rates of 73.0%, 72.1% and 71.5% for the Fall 2015–2017 cohorts and 85.7% retention for the Fall 2022 cohort. IPEDS shows 72%, 72%, 71% and 86%. The newest IPEDS release adds 75% for the Fall 2018 cohort and 85% retention for Fall 2023. The small differences come from IPEDS rounding to whole percentages and from cohort definitions (IPEDS bachelor's-seeking vs. UC all degree-seeking at Clifton).</li>
     </ul></div>
     <div class="panel"><h3>Limitations</h3><ul>
       <li><b>Cohort coverage:</b> IPEDS graduation rates cover only first-time, full-time students. Transfer and part-time students would need IPEDS Outcome Measures.</li>
       <li><b>Small groups:</b> Subgroup sizes are not published in this file, so small-cohort rates (e.g., Central State, Shawnee State) can swing year to year.</li>
-      <li><b>Correlation:</b> The retention–graduation link is an institution-level (ecological) correlation across 13 universities and one cohort. It is descriptive, not causal or student-level, and it does not control for incoming preparation (e.g., test scores, high school GPA) or Pell share.</li><li><b>Student-flow estimate:</b> The 100-student flow combines published retention and graduation rates and assumes no re-entry after leaving.</li>
+      <li><b>Correlation:</b> The retention–graduation link is an institution-level (ecological) correlation across 13 universities (Fall 2017 and Fall 2018 cohorts). It is descriptive, not causal or student-level, and it does not control for incoming preparation (e.g., test scores, high school GPA) or Pell share.</li><li><b>Student-flow estimate:</b> The 100-student flow combines published retention and graduation rates and assumes no re-entry after leaving.</li>
       <li><b>Co-op:</b> The co-op explanation for UC's year-five jump is a hypothesis to confirm with program-level data.</li>
       <li><b>Data level:</b> Aggregate public data only. No student-level records are used.</li>
     </ul></div>
@@ -310,14 +310,14 @@ footer a{color:var(--ink2)}
     <a href="https://github.com/aaquil10/portfolio/blob/main/ir-dashboard/analysis/queries.sql"><code>queries.sql</code><span>SQL: weighted state rates, cohort growth, gaps, cohort-matched join</span></a>
     <a href="https://github.com/aaquil10/portfolio/blob/main/ir-dashboard/analysis/export_json.py"><code>export_json.py</code><span>Python/NumPy: regression fit and data feed for these charts</span></a>
   </div>
-<pre><span class="c">-- Cohort-matched join: the same Fall 2017 students, first-year retention vs. 6-year graduation</span>
+<pre><span class="c">-- Cohort-matched join: the same Fall 2018 students, first-year retention vs. 6-year graduation</span>
 SELECT r.short,
-       r.RET_PCF  AS retention_fall2017_cohort,   <span class="c">-- EF2018D</span>
-       g.GBA6RTT  AS grad6_fall2017_cohort         <span class="c">-- DRVGR2023</span>
+       r.RET_PCF  AS retention_fall2018_cohort,   <span class="c">-- EF2019D</span>
+       g.GBA6RTT  AS grad6_fall2018_cohort         <span class="c">-- DRVGR2024</span>
 FROM retention r
 JOIN graduation g ON g.UNITID = r.UNITID
-WHERE r.year = 2018 AND g.year = 2023
-ORDER BY grad6_fall2017_cohort DESC;</pre>
+WHERE r.year = 2019 AND g.year = 2024
+ORDER BY grad6_fall2018_cohort DESC;</pre>
 </section>
 </main>
 
@@ -347,13 +347,13 @@ const G=(s,c,k)=>D.grad[s][c]?D.grad[s][c][k]:null;
 
 function scatter(){
   const {box,svg,W}=mk('scatter',360),m={l:46,r:20,t:14,b:42},H=360;
-  const pts=S.map(s=>({s,x:R(s,2017),y:G(s,2017,'g6')}));
-  const x=lin(50,100,m.l,W-m.r),y=lin(20,95,H-m.b,m.t);
+  const pts=S.map(s=>({s,x:R(s,2018),y:G(s,2018,'g6')}));
+  const x=lin(40,100,m.l,W-m.r),y=lin(20,95,H-m.b,m.t);
   for(let v=20;v<=90;v+=10){el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:C.grid},svg);txt(svg,m.l-8,y(v)+4,v+'%',{'text-anchor':'end','font-size':11,fill:C.ink3})}
-  for(let v=50;v<=100;v+=10)txt(svg,x(v),H-m.b+18,v+'%',{'text-anchor':'middle','font-size':11,fill:C.ink3});
-  txt(svg,(m.l+W-m.r)/2,H-6,'First-year retention (Fall 2017 cohort)',{'text-anchor':'middle','font-size':12});
+  for(let v=40;v<=100;v+=10)txt(svg,x(v),H-m.b+18,v+'%',{'text-anchor':'middle','font-size':11,fill:C.ink3});
+  txt(svg,(m.l+W-m.r)/2,H-6,'First-year retention (Fall 2018 cohort)',{'text-anchor':'middle','font-size':12});
   txt(svg,12,(m.t+H-m.b)/2,'Six-year graduation',{'text-anchor':'middle','font-size':12,transform:`rotate(-90 12 ${(m.t+H-m.b)/2})`});
-  const f=D.fit;el('line',{x1:x(52),y1:y(f.slope*52+f.intercept),x2:x(97),y2:y(f.slope*97+f.intercept),stroke:C.ink,'stroke-width':1.5,'stroke-dasharray':'5 4',opacity:.55},svg);
+  const f=D.fit;el('line',{x1:x(44),y1:y(f.slope*44+f.intercept),x2:x(97),y2:y(f.slope*97+f.intercept),stroke:C.ink,'stroke-width':1.5,'stroke-dasharray':'5 4',opacity:.55},svg);
   txt(svg,W-m.r,y(24),`r = ${f.r.toFixed(2)} · R² = ${f.r2.toFixed(2)} · n = 13`,{'text-anchor':'end','font-size':12,fill:C.ink2});
   pts.sort((a,b)=>(a.s===sel)-(b.s===sel)).forEach(p=>{
     const on=p.s===sel;
@@ -367,12 +367,12 @@ function scatter(){
     hit.onmouseleave=()=>hideTip(box);hit.onclick=()=>setSel(p.s);
   });
   const p=pts.find(p=>p.s===sel),pred=f.slope*p.x+f.intercept,d=p.y-pred;
-  document.getElementById('so-scatter').innerHTML=`<b>So what:</b> ${sel} retained ${p.x}% of its Fall 2017 cohort and graduated ${p.y}% of it, ${Math.abs(d)<2?'in line with':(d>0?Math.abs(d).toFixed(1)+' points above':Math.abs(d).toFixed(1)+' points below')} what its retention predicts. Raising first-year retention is the most direct lever on graduation.`;
+  document.getElementById('so-scatter').innerHTML=`<b>So what:</b> ${sel} retained ${p.x}% of its Fall 2018 cohort and graduated ${p.y}% of it, ${Math.abs(d)<2?'in line with':(d>0?Math.abs(d).toFixed(1)+' points above':Math.abs(d).toFixed(1)+' points below')} what its retention predicts. Raising first-year retention is the most direct lever on graduation.`;
 }
 
 function heat(){
-  const yrs=[2017,2018,2019,2020,2021,2022];
-  const rows=[...S].sort((p,q)=>R(q,2022)-R(p,2022)).map(s=>({s,v:yrs.map(y=>R(s,y))}));
+  const yrs=[2017,2018,2019,2020,2021,2022,2023];
+  const rows=[...S].sort((p,q)=>R(q,2023)-R(p,2023)).map(s=>({s,v:yrs.map(y=>R(s,y))}));
   rows.push({s:'Ohio (weighted)',v:yrs.map(y=>D.retention_state[y]),state:true});
   const stops=[[40,[238,244,252]],[65,[158,197,241]],[80,[63,134,220]],[95,[15,58,117]]];
   const col=v=>{v=Math.max(40,Math.min(95,v));let i=0;while(i<stops.length-2&&v>stops[i+1][0])i++;const [a0,c0]=stops[i],[a1,c1]=stops[i+1],t=(v-a0)/(a1-a0);return 'rgb('+c0.map((c,k)=>Math.round(c+(c1[k]-c)*t)).join(',')+')'};
@@ -390,15 +390,15 @@ function heat(){
       hit.onmouseenter=()=>{const rk=r.state?'':` · rank ${[...S].sort((a,b)=>R(b,yrs[j])-R(a,yrs[j])).indexOf(r.s)+1} of 13`;showTip(box,(cx+cw/2)*box.clientWidth/W,yy*box.clientWidth/W,`<b>${r.state?'Ohio public universities':D.names[r.s]}</b><br>Fall ${yrs[j]} cohort: ${v}% retained${rk}<br>Ohio (weighted): ${D.retention_state[yrs[j]]}%`)};
       hit.onmouseleave=()=>hideTip(box);if(!r.state)hit.onclick=()=>setSel(r.s)});
     if(on)el('rect',{x:m.l,y:yy,width:cw*yrs.length,height:rh,fill:'none',stroke:C.ink,'stroke-width':2,rx:4},svg);
-    const d=r.v[5]-r.v[0];txt(svg,W-m.r+28,yy+rh/2+4,(d>0?'+':d<0?'−':'±')+Math.abs(d).toFixed(0),{'text-anchor':'middle','font-size':11,'font-family':'DM Mono',fill:d>0?'#1f67c0':d<0?'#c2410c':C.ink3,'font-weight':600});
+    const d=r.v[r.v.length-1]-r.v[0];txt(svg,W-m.r+28,yy+rh/2+4,(d>0?'+':d<0?'−':'±')+Math.abs(d).toFixed(0),{'text-anchor':'middle','font-size':11,'font-family':'DM Mono',fill:d>0?'#1f67c0':d<0?'#c2410c':C.ink3,'font-weight':600});
   });
-  const v=yrs.map(y=>R(sel,y)),avg=yrs.reduce((a,y)=>a+R(sel,y)-D.retention_state[y],0)/6,rk=rows.findIndex(r=>r.s===sel)+1;
-  document.getElementById('so-trend').innerHTML=`<b>So what:</b> ${sel} ranks #${rk} of 13 for the Fall 2022 cohort. It ranged ${Math.min(...v)}–${Math.max(...v)}% across six cohorts, averaging ${Math.abs(avg).toFixed(1)} points ${avg>=0?'above':'below'} the Ohio rate. The Δ column is the change from Fall 2017 to Fall 2022, in points.`;
+  const v=yrs.map(y=>R(sel,y)),avg=yrs.reduce((a,y)=>a+R(sel,y)-D.retention_state[y],0)/yrs.length,rk=rows.findIndex(r=>r.s===sel)+1;
+  document.getElementById('so-trend').innerHTML=`<b>So what:</b> ${sel} ranks #${rk} of 13 for the Fall 2023 cohort. It ranged ${Math.min(...v)}–${Math.max(...v)}% across seven cohorts, averaging ${Math.abs(avg).toFixed(1)} points ${avg>=0?'above':'below'} the Ohio rate. The Δ column is the change from Fall 2017 to Fall 2023, in points.`;
 }
 
 function cohort(){
-  const rows=S.map(s=>({s,a:D.cohort[s][2018],b:D.cohort[s][2023]})).map(r=>({...r,p:(r.b/r.a-1)*100})).sort((a,b)=>b.p-a.p);
-  const st=(D.cohort_state[2023]/D.cohort_state[2018]-1)*100;
+  const rows=S.map(s=>({s,a:D.cohort[s][2018],b:D.cohort[s][2024]})).map(r=>({...r,p:(r.b/r.a-1)*100})).sort((a,b)=>b.p-a.p);
+  const st=(D.cohort_state[2024]/D.cohort_state[2018]-1)*100;
   const rh=19,H=rows.length*rh+40;const {box,svg,W}=mk('cohort',H),m={l:118,r:52,t:8};
   const x=lin(-52,42,m.l,W-m.r);
   [-40,-20,0,20,40].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:m.t,y2:H-26,stroke:v?C.grid:C.ink3},svg);txt(svg,x(v),H-10,(v>0?'+':'')+v+'%',{'text-anchor':'middle','font-size':11,fill:C.ink3})});
@@ -410,10 +410,10 @@ function cohort(){
     el('rect',{x:x0,y:yy+4,width:Math.max(w,1),height:rh-8,rx:3,fill:r.p>=0?'#257de0':'#e8590c',opacity:on?1:.75,stroke:on?C.ink:'none','stroke-width':on?1.5:0},svg);
     txt(svg,r.p>=0?x(r.p)+5:x(r.p)-5,yy+13,(r.p>0?'+':'')+r.p.toFixed(0)+'%',{'font-size':11,'text-anchor':r.p>=0?'start':'end',fill:C.ink2,'font-family':'DM Mono'});
     const hit=el('rect',{x:0,y:yy,width:W,height:rh,fill:'transparent'},svg);
-    hit.onmouseenter=()=>showTip(box,x(r.p)*box.clientWidth/W,(yy+2)*box.clientWidth/W,`<b>${D.names[r.s]}</b><br>Fall 2018: ${r.a.toLocaleString()} → Fall 2023: ${r.b.toLocaleString()}`);
+    hit.onmouseenter=()=>showTip(box,x(r.p)*box.clientWidth/W,(yy+2)*box.clientWidth/W,`<b>${D.names[r.s]}</b><br>Fall 2018: ${r.a.toLocaleString()} → Fall 2024: ${r.b.toLocaleString()}`);
     hit.onmouseleave=()=>hideTip(box);hit.onclick=()=>setSel(r.s)});
   const r=rows.find(r=>r.s===sel);
-  document.getElementById('so-cohort').innerHTML=`<b>So what:</b> ${sel}'s entering class went from ${r.a.toLocaleString()} to ${r.b.toLocaleString()} (${r.p>0?'+':''}${r.p.toFixed(0)}%). The dashed line is the Ohio total (${st.toFixed(0)}%). ${r.p>10?'Growth this large makes holding retention steady a real achievement, and it raises demand for advising and first-year support.':'Shrinking classes put pressure on revenue, which makes retaining the students already enrolled even more valuable.'}`;
+  document.getElementById('so-cohort').innerHTML=`<b>So what:</b> ${sel}'s entering class went from ${r.a.toLocaleString()} to ${r.b.toLocaleString()} (${r.p>0?'+':''}${r.p.toFixed(0)}%). The dashed line is the Ohio total (${st>0?'+':''}${st.toFixed(1)}%). ${r.p>10?'Growth this large makes holding retention steady a real achievement, and it raises demand for advising and first-year support.':'Shrinking classes put pressure on revenue, which makes retaining the students already enrolled even more valuable.'}`;
 }
 
 function retCol(v){const st=[[40,[226,236,248]],[65,[158,197,241]],[80,[63,134,220]],[95,[15,58,117]]];v=Math.max(40,Math.min(95,v));let i=0;while(i<st.length-2&&v>st[i+1][0])i++;const [a0,c0]=st[i],[a1,c1]=st[i+1],t=(v-a0)/(a1-a0);return 'rgb('+c0.map((c,k)=>Math.round(c+(c1[k]-c)*t)).join(',')+')'}
@@ -425,23 +425,23 @@ function map(){
   const P=([lo,la])=>[ox+(lo-lon0)*k*sc,pad+(lat1-la)*sc];
   el('path',{d:OHIO.map((p,i)=>(i?'L':'M')+P(p).join(' ')).join(' ')+'Z',fill:C.surface,stroke:C.ink3,'stroke-width':1.2,'stroke-linejoin':'round'},svg);
   const lake=P([-81.9,41.85]);txt(svg,lake[0],lake[1],'Lake Erie',{'text-anchor':'middle','font-size':10,'font-style':'italic',fill:C.ink3});
-  const maxC=Math.max(...S.map(s=>D.cohort[s][2023]));
-  const off={'Miami':[-4,-13,'end'],'Cincinnati':[0,30,'middle'],'Wright State':[-12,-2,'end'],'Central State':[10,12,'start'],'Ohio State':[0,-18,'middle'],'Ohio University':[12,4,'start'],'Shawnee State':[10,4,'start'],'Toledo':[0,-12,'middle'],'Bowling Green':[-10,14,'end'],'Cleveland State':[0,-12,'middle'],'Akron':[-12,10,'end'],'Kent State':[-2,-15,'middle'],'Youngstown State':[10,22,'end']};
+  const maxC=Math.max(...S.map(s=>D.cohort[s][2024]));
+  const off={'Miami':[-4,-13,'end'],'Cincinnati':[0,30,'middle'],'Wright State':[-12,-2,'end'],'Central State':[10,12,'start'],'Ohio State':[0,-18,'middle'],'Ohio University':[12,4,'start'],'Shawnee State':[10,4,'start'],'Toledo':[0,-12,'middle'],'Bowling Green':[-10,14,'end'],'Cleveland State':[0,-12,'middle'],'Akron':[-12,10,'end'],'Kent State':[10,17,'start'],'Youngstown State':[0,-13,'middle']};
   [...S].sort((a,b)=>D.cohort[b][2023]-D.cohort[a][2023]).forEach(s=>{
-    const [x,y]=P(D.geo[s]),r=4+16*Math.sqrt(D.cohort[s][2023]/maxC),on=s===sel;
+    const [x,y]=P(D.geo[s]),r=4+16*Math.sqrt(D.cohort[s][2024]/maxC),on=s===sel;
     if(on)el('circle',{cx:x,cy:y,r:r+4,fill:'none',stroke:C.ink,'stroke-width':2.5},svg);
-    el('circle',{cx:x,cy:y,r,fill:retCol(R(s,2022)),stroke:C.surface,'stroke-width':1.5,opacity:.95},svg);
+    el('circle',{cx:x,cy:y,r,fill:retCol(R(s,2023)),stroke:C.surface,'stroke-width':1.5,opacity:.95},svg);
     const o=off[s]||[10,4,'start'];txt(svg,x+o[0],y+o[1],s,{'font-size':on?12:10.5,'font-weight':on?700:400,fill:on?C.ink:C.ink2,'text-anchor':o[2]});
     const hit=el('circle',{cx:x,cy:y,r:Math.max(r,12),fill:'transparent',style:'cursor:pointer'},svg);
-    hit.onmouseenter=()=>showTip(box,x*box.clientWidth/W,(y-r)*box.clientWidth/W,`<b>${D.names[s]}</b><br>Fall 2023 entering class: ${D.cohort[s][2023].toLocaleString()}<br>Retention (Fall 2022 cohort): ${R(s,2022)}%`);
+    hit.onmouseenter=()=>showTip(box,x*box.clientWidth/W,(y-r)*box.clientWidth/W,`<b>${D.names[s]}</b><br>Fall 2024 entering class: ${D.cohort[s][2024].toLocaleString()}<br>Retention (Fall 2023 cohort): ${R(s,2023)}%`);
     hit.onmouseleave=()=>hideTip(box);hit.onclick=()=>setSel(s)});
   document.getElementById('map-legend').innerHTML='<span style="display:flex;align-items:center;gap:8px">Retention 50%<i style="width:110px;height:10px;border-radius:3px;margin:0;background:linear-gradient(90deg,'+[50,60,70,80,90,95].map(retCol).join(',')+')"></i>95%</span><span>○ size = entering class</span>';
-  const sw=['Cincinnati','Miami','Wright State','Central State'].reduce((a,s)=>a+D.cohort[s][2023],0),tot=S.reduce((a,s)=>a+D.cohort[s][2023],0);
-  document.getElementById('so-map').innerHTML=`<b>So what:</b> ${sel} enrolled ${D.cohort[sel][2023].toLocaleString()} first-time, full-time students in Fall 2023, ${(100*D.cohort[sel][2023]/tot).toFixed(0)}% of all new students at Ohio's public universities.`;
+  const sw=['Cincinnati','Miami','Wright State','Central State'].reduce((a,s)=>a+D.cohort[s][2024],0),tot=S.reduce((a,s)=>a+D.cohort[s][2024],0);
+  document.getElementById('so-map').innerHTML=`<b>So what:</b> ${sel} enrolled ${D.cohort[sel][2024].toLocaleString()} first-time, full-time students in Fall 2024, ${(100*D.cohort[sel][2024]/tot).toFixed(0)}% of all new students at Ohio's public universities.`;
 }
 function flow(){
   const {box,svg,W}=mk('flow',360),H=360,m={t:16,b:16};
-  const ret=R(sel,2017),g4=G(sel,2017,'g4'),g5=G(sel,2017,'g5'),g6=G(sel,2017,'g6');
+  const ret=R(sel,2018),g4=G(sel,2018,'g4'),g5=G(sel,2018,'g5'),g6=G(sel,2018,'g6');
   const left=100-ret,y4=g4,y5=g5-g4,y6=g6-g5,ng=ret-g6;
   const nodeW=12,x0=8,x1=W*0.42,x2=W-150,gap=10,usable=H-m.t-m.b-gap*4,u=usable/100;
   const N=(x,y,h,col,lab,val)=>{el('rect',{x,y,width:nodeW,height:Math.max(h,1.5),rx:2,fill:col},svg);return {x,y,h}};
@@ -462,11 +462,11 @@ function flow(){
   txt(svg,x1+nodeW+6,r1.y+14,`${ret} returned`,{'font-size':11,'font-weight':600,fill:C.ink});
   txt(svg,x1+nodeW+6,l1.y+Math.min(14,left*u),`${left} left`,{'font-size':11,'font-weight':600,fill:C.ink});
   ns.forEach(n=>{txt(svg,x2+nodeW+6,n.y+Math.max(n.h/2,0)+4,`${n.v}  ${n.l}`,{'font-size':10.5,fill:C.ink})});
-  document.getElementById('so-flow').innerHTML=`<b>So what:</b> Of every 100 students who entered ${sel} in Fall 2017, ${g6} earned a bachelor's within six years, and ${y5+y6} of those finished after year four. <span style="color:var(--ink3)">Paths are estimated from published rates and assume students who left after year one did not return to graduate there.</span>`;
+  document.getElementById('so-flow').innerHTML=`<b>So what:</b> Of every 100 students who entered ${sel} in Fall 2018, ${g6} earned a bachelor's within six years, and ${y5+y6} of those finished after year four. <span style="color:var(--ink3)">Paths are estimated from published rates and assume students who left after year one did not return to graduate there.</span>`;
 }
 function ontime(){
   const keys=[['g4','4 years'],['g5','5 years'],['g6','6 years']];
-  const rk=k=>{const o=[...S].sort((a,b)=>G(b,2017,k)-G(a,2017,k)||a.localeCompare(b));return Object.fromEntries(o.map((s,i)=>[s,i+1]))};
+  const rk=k=>{const o=[...S].sort((a,b)=>G(b,2018,k)-G(a,2018,k)||a.localeCompare(b));return Object.fromEntries(o.map((s,i)=>[s,i+1]))};
   const ranks=keys.map(([k])=>rk(k));
   const rh=24,top=26,H=13*rh+top+6;const {box,svg,W}=mk('ontime',H);
   const xs=[118,W/2,W-118],y=r=>top+(r-1)*rh+rh/2;
@@ -475,17 +475,17 @@ function ontime(){
   order.forEach(s=>{const on=s===sel,d=ranks[0][s]-ranks[2][s],col=d>=2?'#257de0':d<=-2?'#e8590c':'#9aa1ad';
     el('path',{d:xs.map((x,j)=>(j?'L':'M')+x+' '+y(ranks[j][s])).join(' '),fill:'none',stroke:col,'stroke-width':on?4:2,opacity:on?1:.55,'stroke-linejoin':'round'},svg);
     xs.forEach((x,j)=>el('circle',{cx:x,cy:y(ranks[j][s]),r:on?6:4,fill:col,stroke:C.surface,'stroke-width':1.5},svg));
-    txt(svg,xs[0]-10,y(ranks[0][s])+4,`${s} ${G(s,2017,'g4')}%`,{'text-anchor':'end','font-size':on?11.5:10.5,'font-weight':on?700:400,fill:on?C.ink:C.ink2});
-    txt(svg,xs[2]+10,y(ranks[2][s])+4,`${G(s,2017,'g6')}% ${s}`,{'font-size':on?11.5:10.5,'font-weight':on?700:400,fill:on?C.ink:C.ink2});
+    txt(svg,xs[0]-10,y(ranks[0][s])+4,`${s} ${G(s,2018,'g4')}%`,{'text-anchor':'end','font-size':on?11.5:10.5,'font-weight':on?700:400,fill:on?C.ink:C.ink2});
+    txt(svg,xs[2]+10,y(ranks[2][s])+4,`${G(s,2018,'g6')}% ${s}`,{'font-size':on?11.5:10.5,'font-weight':on?700:400,fill:on?C.ink:C.ink2});
     xs.forEach((x,j)=>{const hit=el('circle',{cx:x,cy:y(ranks[j][s]),r:11,fill:'transparent',style:'cursor:pointer'},svg);
-      hit.onmouseenter=()=>showTip(box,x*box.clientWidth/W,(y(ranks[j][s])-6)*box.clientWidth/W,`<b>${D.names[s]}</b><br>${keys.map(([k,l],i)=>`${l}: ${G(s,2017,k)}% (#${ranks[i][s]})`).join('<br>')}`);
+      hit.onmouseenter=()=>showTip(box,x*box.clientWidth/W,(y(ranks[j][s])-6)*box.clientWidth/W,`<b>${D.names[s]}</b><br>${keys.map(([k,l],i)=>`${l}: ${G(s,2018,k)}% (#${ranks[i][s]})`).join('<br>')}`);
       hit.onmouseleave=()=>hideTip(box);hit.onclick=()=>setSel(s)})});
   const a=ranks[0][sel],c=ranks[2][sel];
-  document.getElementById('so-ontime').innerHTML=`<b>So what:</b> ${sel} ranks #${a} of 13 on four-year completion and #${c} on six-year completion${c<a?`, a climb of ${a-c} places`:''}. Its year-five gain (+${G(sel,2017,'g5')-G(sel,2017,'g4')} pts) ${G(sel,2017,'g5')-G(sel,2017,'g4')>=20?'is consistent with five-year co-op programs, so four-year benchmarks alone misrepresent performance':'is typical'}.`;
+  document.getElementById('so-ontime').innerHTML=`<b>So what:</b> ${sel} ranks #${a} of 13 on four-year completion and #${c} on six-year completion${c<a?`, a climb of ${a-c} places`:''}. Its year-five gain (+${G(sel,2018,'g5')-G(sel,2018,'g4')} pts) ${G(sel,2018,'g5')-G(sel,2018,'g4')>=20?'is consistent with five-year co-op programs, so four-year benchmarks alone misrepresent performance':'is typical'}.`;
 }
 
 function pell(){
-  const rows=S.map(s=>({s,p:G(s,2017,'pell'),n:G(s,2017,'neither')})).map(r=>({...r,g:r.n-r.p})).sort((a,b)=>b.g-a.g);
+  const rows=S.map(s=>({s,p:G(s,2018,'pell'),n:G(s,2018,'neither')})).map(r=>({...r,g:r.n-r.p})).sort((a,b)=>b.g-a.g);
   const rh=22,H=rows.length*rh+40;const {box,svg,W}=mk('pell',H),m={l:118,r:44,t:8};
   const x=lin(20,100,m.l,W-m.r);
   [20,40,60,80,100].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:m.t,y2:H-26,stroke:C.grid},svg);txt(svg,x(v),H-10,v+'%',{'text-anchor':'middle','font-size':11,fill:C.ink3})});
@@ -506,8 +506,8 @@ function pell(){
 function race(){
   const groups=[['white','White','#9aa1ad'],['black','Black','#257de0'],['hisp','Hispanic','#f47230'],['asian','Asian','#00b894']];
   document.getElementById('race-legend').innerHTML=groups.map(g=>`<span><i class="ln" style="background:${g[2]}"></i>${g[1]}</span>`).join('');
-  const cs=[2015,2016,2017];const {box,svg,W}=mk('race',290),m={l:40,r:74,t:14,b:30},H=290;
-  const x=lin(2015,2017,m.l,W-m.r),y=lin(0,100,H-m.b,m.t);
+  const cs=[2015,2016,2017,2018];const {box,svg,W}=mk('race',290),m={l:40,r:74,t:14,b:30},H=290;
+  const x=lin(2015,2018,m.l,W-m.r),y=lin(0,100,H-m.b,m.t);
   [0,25,50,75,100].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:C.grid},svg);txt(svg,m.l-6,y(v)+4,v+'%',{'text-anchor':'end','font-size':11,fill:C.ink3})});
   cs.forEach(c=>txt(svg,x(c),H-m.b+18,'Fall '+c,{'text-anchor':'middle','font-size':11,fill:C.ink3}));
   const ends=[];
@@ -519,7 +519,7 @@ function race(){
   ends.forEach(e=>txt(svg,W-m.r+8,e.y+4,e.l,{'font-size':11,fill:C.ink}));
   const cross=el('line',{y1:m.t,y2:H-m.b,stroke:C.ink3,opacity:0},svg);
   const ov=el('rect',{x:m.l-10,y:m.t,width:W-m.l-m.r+20,height:H-m.t-m.b,fill:'transparent'},svg);
-  ov.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;const c=Math.min(2017,Math.max(2015,Math.round(2015+(px-m.l)/(W-m.l-m.r)*2)));
+  ov.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;const c=Math.min(2018,Math.max(2015,Math.round(2015+(px-m.l)/(W-m.l-m.r)*3)));
     cross.setAttribute('x1',x(c));cross.setAttribute('x2',x(c));cross.setAttribute('opacity',.5);
     showTip(box,x(c)*r.width/W,m.t*r.width/W+40,`<b>${sel}, Fall ${c} cohort</b><br>`+groups.map(g=>`${g[1]}: ${fmt(G(sel,c,g[0]))}`).join(' · '))};
   ov.onmouseleave=()=>{hideTip(box);cross.setAttribute('opacity',0)};
@@ -529,7 +529,7 @@ function race(){
 const cols=[['s','University',v=>v],['car','Carnegie',v=>v],['ret','Retention F22',fmt],['coh','Class growth',v=>(v>0?'+':'')+v.toFixed(0)+'%'],['g4','4-yr grad',fmt],['g6','6-yr grad',fmt],['pg','Pell gap',v=>v]];
 let sortKey='g6',sortDir=-1;
 function table(){
-  const rows=S.map(s=>({s,car:D.carnegie[s],ret:R(s,2022),coh:(D.cohort[s][2023]/D.cohort[s][2018]-1)*100,g4:G(s,2017,'g4'),g6:G(s,2017,'g6'),pg:G(s,2017,'neither')-G(s,2017,'pell')}));
+  const rows=S.map(s=>({s,car:D.carnegie[s],ret:R(s,2023),coh:(D.cohort[s][2024]/D.cohort[s][2018]-1)*100,g4:G(s,2018,'g4'),g6:G(s,2018,'g6'),pg:G(s,2018,'neither')-G(s,2018,'pell')}));
   rows.sort((a,b)=>(a[sortKey]>b[sortKey]?1:a[sortKey]<b[sortKey]?-1:0)*sortDir);
   const t=document.getElementById('peer');
   t.innerHTML='<thead><tr>'+cols.map(c=>`<th data-k="${c[0]}" ${c[0]===sortKey?`aria-sort="${sortDir>0?'ascending':'descending'}"`:''}>${c[1]}</th>`).join('')+'</tr></thead><tbody>'+
@@ -546,10 +546,10 @@ function qa(){
 }
 function kpis(){
   const rank=(f,desc=true)=>[...S].sort((a,b)=>desc?f(b)-f(a):f(a)-f(b)).indexOf(sel)+1;
-  const growth=s=>(D.cohort[s][2023]/D.cohort[s][2018]-1)*100, gap=s=>G(s,2017,'neither')-G(s,2017,'pell');
+  const growth=s=>(D.cohort[s][2024]/D.cohort[s][2018]-1)*100, gap=s=>G(s,2018,'neither')-G(s,2018,'pell');
   const tone=r=>r<=3?'#1f8a4c':r<=9?'#5b6474':'#c2410c';
-  const k=[['First-year retention (F22)',R(sel,2022)+'%',rank(s=>R(s,2022))],
-           ['Six-year graduation (F17)',G(sel,2017,'g6')+'%',rank(s=>G(s,2017,'g6'))],
+  const k=[['First-year retention (F23)',R(sel,2023)+'%',rank(s=>R(s,2023))],
+           ['Six-year graduation (F18)',G(sel,2018,'g6')+'%',rank(s=>G(s,2018,'g6'))],
            ['Entering class growth',(growth(sel)>0?'+':'')+growth(sel).toFixed(0)+'%',rank(growth)],
            ['Pell completion gap',gap(sel)+' pts',rank(gap,false)]];
   document.getElementById('kpis').innerHTML=k.map(([l,v,r])=>`<div class="kpi" style="border-top-color:${tone(r)}"><div class="l">${l}</div><div class="v">${v}</div><div class="r"><b style="background:${tone(r)}">#${r}</b>of 13 Ohio publics</div></div>`).join('');

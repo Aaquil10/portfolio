@@ -19,7 +19,7 @@ inst['carnegie'] = inst.C21BASIC.map({15:'R1',16:'R2',18:"Master's",20:"Master's
 
 log = []
 ret = []
-for y in range(2018, 2024):
+for y in range(2018, 2025):
     df, f = load(f'ef{y}d.csv')
     d = df[df.UNITID.isin(IDS)][['UNITID','RET_PCF','RET_PCP','GRCOHRT','RRFTCTA','RET_NMF','STUFACR']].copy()
     for c in d.columns[1:]: d[c] = pd.to_numeric(d[c], errors='coerce')
@@ -27,7 +27,7 @@ for y in range(2018, 2024):
 ret = pd.concat(ret)
 
 gr = []
-for y in range(2021, 2024):
+for y in range(2021, 2025):
     df, f = load(f'drvgr{y}.csv')
     cols = ['UNITID','GBA4RTT','GBA5RTT','GBA6RTT','GBA6RTBK','GBA6RTHS','GBA6RTWH','GBA6RTAS','GBA6RT2M','GBA6RTM','GBA6RTW','PGBA6RT','SSBA6RT','NRBA6RT']
     d = df[df.UNITID.isin(IDS)][cols].copy()
