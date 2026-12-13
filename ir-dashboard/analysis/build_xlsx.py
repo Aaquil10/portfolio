@@ -29,7 +29,7 @@ def header(ws, row, cols, start=1, height=30):
         cell.font = font(bold=True, color='FFFFFF'); cell.fill = HDR; cell.alignment = CENTER; cell.border = BOX
     ws.row_dimensions[row].height = height
 def title(ws, text, sub=None):
-    ws['A1'] = text; ws['A1'].font = font(size=16, bold=True, color='1F4A3A')
+    ws['A1'] = text; ws['A1'].font = font(size=15, bold=True, color='1F4A3A'); ws.row_dimensions[1].height = 24
     if sub: ws['A2'] = sub; ws['A2'].font = font(italic=True, color='435549')
 def widths(ws, w):
     for col, v in w.items(): ws.column_dimensions[col].width = v
@@ -52,7 +52,7 @@ wb = Workbook()
 # ---------------- Data_Retention
 dr = wb.active; dr.title = 'Data_Retention'
 title(dr, 'Source data: first-year retention and entering class (IPEDS Fall Enrollment Part D)',
-      'One row per university per report year. Blue = values from IPEDS; black = formulas. Rates are full-time first-year retention.')
+      'One record per institution and report year. Blue text denotes values transcribed from IPEDS; black text denotes calculated fields.')
 cols = ['University','Carnegie','Report year','Entering fall (cohort)','Adjusted cohort (students)','Retained next fall',
         'Published retention rate','Recalculated rate (retained ÷ cohort)','Difference (pts)','QA flag','First-time class entering in report-year fall','Student-to-faculty ratio']
 header(dr, 4, cols, height=45)
@@ -67,7 +67,7 @@ for _, x in ret.sort_values(['short','year']).iterrows():
     r += 1
 DR_LAST = r-1
 widths(dr, {'A':18,'B':12,'C':10,'D':12,'E':13,'F':13,'G':13,'H':15,'I':11,'J':9,'K':18,'L':12})
-dr.freeze_panes = 'B5'
+dr.freeze_panes = 'A5'
 dr.conditional_formatting.add(f'J5:J{DR_LAST}', CellIsRule(operator='equal', formula=['"PASS"'], fill=PatternFill('solid', fgColor='D7F0DD'), font=Font(name=F, color='1E7A3C', bold=True)))
 dr.conditional_formatting.add(f'J5:J{DR_LAST}', CellIsRule(operator='equal', formula=['"CHECK"'], fill=PatternFill('solid', fgColor='FBE0D3'), font=Font(name=F, color='B3400C', bold=True)))
 dr.auto_filter.ref = f'A4:L{DR_LAST}'
@@ -75,7 +75,7 @@ dr.auto_filter.ref = f'A4:L{DR_LAST}'
 # ---------------- Data_Graduation
 dg = wb.create_sheet('Data_Graduation')
 title(dg, 'Source data: bachelor\'s graduation rates (IPEDS derived Graduation Rates, DRVGR)',
-      'One row per university per report year. Cohort = first-time, full-time bachelor\'s-seeking students. Entering fall = report year − 6.')
+      'One record per institution and report year. Cohort: first-time, full-time bachelor\'s-seeking students. Entering fall = report year − 6.')
 cols = ['University','Carnegie','Report year','Entering fall (cohort)','Graduated within 4 yrs','Within 5 yrs','Within 6 yrs',
         'Pell recipients (6 yr)','Sub. Loan, no Pell (6 yr)','Neither Pell nor Sub. Loan (6 yr)','Year-five gain (pts)','Pell gap (pts)']
 header(dg, 4, cols, height=45)
@@ -90,15 +90,15 @@ for _, x in gr.sort_values(['short','year']).iterrows():
     r += 1
 DG_LAST = r-1
 widths(dg, {'A':18,'B':12,'C':10,'D':12,'E':13,'F':11,'G':11,'H':13,'I':13,'J':15,'K':12,'L':11})
-dg.freeze_panes = 'B5'; dg.auto_filter.ref = f'A4:L{DG_LAST}'
+dg.freeze_panes = 'A5'; dg.auto_filter.ref = f'A4:L{DG_LAST}'
 
 R_ = lambda col: f"Data_Retention!${col}$5:${col}${DR_LAST}"
 G_ = lambda col: f"Data_Graduation!${col}$5:${col}${DG_LAST}"
 
 # ---------------- Benchmark
 bm = wb.create_sheet('Benchmark')
-title(bm, 'Peer benchmark: Ohio public universities (latest IPEDS release)',
-      'Retention = Fall 2023 cohort · Entering class = Fall 2018 vs Fall 2024 · Graduation = Fall 2018 cohort · All values are formulas on the Data sheets.')
+title(bm, 'Peer Benchmark: Ohio Public Universities',
+      'Retention: Fall 2023 cohort. Entering class: Fall 2018 and Fall 2024. Graduation: Fall 2018 cohort. All values are calculated from the Data sheets.')
 cols = ['University','Carnegie','Retention (F23 cohort)','Rank','Entering class F18','Entering class F24','Class growth','Rank',
         '4-yr grad','5-yr grad','6-yr grad','Rank 4-yr','Rank 6-yr','Rank shift (4→6 yr)','Year-five gain (pts)',
         'Pell (6 yr)','Neither (6 yr)','Pell gap (pts)','Rank (smallest gap = 1)','Retention, F18 cohort','Expected 6-yr (model)','Actual − expected (pts)']
@@ -136,16 +136,16 @@ for i, s in enumerate(S):
 s1 = LAST+2
 bm[f'A{s1}'] = 'Ohio public universities (13)'; bm[f'A{s1}'].font = font(bold=True)
 bm[f'C{s1}'] = f'=SUMIFS({R_("F")},{R_("D")},2023)/SUMIFS({R_("E")},{R_("D")},2023)'; bm[f'C{s1}'].number_format = PCT1
-bm[f'C{s1}'].comment = Comment('Cohort-weighted: total retained ÷ total cohort, not an average of rates.', 'Analyst')
+bm[f'A{s1+1}'] = 'Ohio retention is cohort-weighted (total students retained ÷ total cohort); graduation columns show the unweighted mean of the 13 institutions.'; bm[f'A{s1+1}'].font = font(italic=True, size=9, color='435549')
 bm[f'E{s1}'] = f'=SUM(E{FIRST}:E{LAST})'; bm[f'F{s1}'] = f'=SUM(F{FIRST}:F{LAST})'; bm[f'G{s1}'] = f'=F{s1}/E{s1}-1'
 for c in ('E','F'): bm[f'{c}{s1}'].number_format = INT
 bm[f'G{s1}'].number_format = '+0.0%;-0.0%;0.0%'
 for c in 'IJKPQ': bm[f'{c}{s1}'] = f'=AVERAGE({c}{FIRST}:{c}{LAST})'; bm[f'{c}{s1}'].number_format = PCT
-bm[f'B{s1}'] = 'Weighted / average'; bm[f'B{s1}'].font = font(italic=True, color='435549')
+bm[f'B{s1}'] = 'All 13'; bm[f'B{s1}'].font = font(italic=True, color='435549')
 for c in 'ACEFGIJKPQ': bm[f'{c}{s1}'].font = font(bold=True)
 # regression block
 rb = LAST+5
-bm[f'A{rb}'] = 'Model: six-year graduation vs. first-year retention (same Fall 2018 students)'; bm[f'A{rb}'].font = font(bold=True, size=11, color='1F4A3A')
+bm[f'A{rb}'] = 'Linear model: six-year graduation rate regressed on first-year retention (Fall 2018 cohort)'; bm[f'A{rb}'].font = font(bold=True, size=11, color='1F4A3A')
 stats = [('Correlation (r)', f'=CORREL(T{FIRST}:T{LAST},K{FIRST}:K{LAST})', '0.000'),
          ('R²', f'=RSQ(K{FIRST}:K{LAST},T{FIRST}:T{LAST})', '0.000'),
          ('Slope (grad pts per 1 pt retention)', f'=SLOPE(K{FIRST}:K{LAST},T{FIRST}:T{LAST})', '0.00'),
@@ -155,11 +155,11 @@ for k, (lab, fm, nf) in enumerate(stats):
     rr = rb+1+k; bm[f'A{rr}'] = lab; bm[f'A{rr}'].font = font()
     bm[f'C{rr}'] = fm; bm[f'C{rr}'].number_format = nf; bm[f'C{rr}'].font = font(bold=True); bm[f'C{rr}'].border = BOX
 assert rb+3 == LAST+8 and rb+4 == LAST+9
-bm[f'A{rb+7}'] = ('Note: institution-level (ecological) relationship across 13 universities; descriptive, not causal, and not a student-level '
-                  'prediction. "Actual − expected" shows which universities graduate more or fewer students than their retention predicts.')
+bm[f'A{rb+7}'] = ('Note: the model describes an institution-level (ecological) association across 13 universities. It is descriptive rather than causal '
+                  'and should not be applied to individual students. "Actual − expected" is the model residual, in percentage points.')
 bm[f'A{rb+7}'].font = font(italic=True, color='435549'); bm.merge_cells(f'A{rb+7}:V{rb+8}'); bm[f'A{rb+7}'].alignment = Alignment(wrap_text=True, vertical='top')
 widths(bm, {'A':17,'B':11,'C':12,'D':7,'E':11,'F':11,'G':10,'H':7,'I':9,'J':9,'K':9,'L':8,'M':8,'N':10,'O':11,'P':9,'Q':10,'R':9,'S':11,'T':12,'U':12,'V':12})
-bm.freeze_panes = 'B5'
+bm.freeze_panes = 'A5'
 rng = lambda c: f'{c}{FIRST}:{c}{LAST}'
 bm.conditional_formatting.add(rng('C'), ColorScaleRule(start_type='min', start_color='E2ECF8', end_type='max', end_color='1F5FB4'))
 bm.conditional_formatting.add(rng('K'), ColorScaleRule(start_type='min', start_color='E2ECF8', end_type='max', end_color='1F5FB4'))
@@ -190,7 +190,7 @@ bm.add_chart(gb, f'K{rb+10}')
 
 # ---------------- Retention_Trend (heatmap)
 rt = wb.create_sheet('Retention_Trend')
-title(rt, 'First-year retention by entering cohort (heatmap)', 'Each cell = SUMIFS on Data_Retention. Ohio row is cohort-weighted (total retained ÷ total cohort).')
+title(rt, 'First-Year Retention by Entering Cohort', 'Retention rates by institution and entering fall. The Ohio row is cohort-weighted (total retained ÷ total cohort).')
 yrs = list(range(2017, 2024))
 header(rt, 4, ['University'] + [f'Fall {y}' for y in yrs] + ['Change F17→F23 (pts)'])
 for j, y in enumerate(yrs): rt.cell(row=3, column=2+j, value=y).font = font(color='FFFFFF', size=8)
@@ -217,8 +217,8 @@ widths(rt, {'A':18, **{chr(66+j):10 for j in range(len(yrs))}, chr(66+len(yrs)):
 
 # ---------------- Completion_Timing
 ct = wb.create_sheet('Completion_Timing')
-title(ct, 'When students finish: bachelor\'s completion timing (Fall 2018 cohort)', 'Sorted by six-year rate. Stacked shares sum to 100% of the entering cohort.')
-header(ct, 4, ['University','Within 4 years','Added in year 5','Added in year 6','No degree within 6 years','Check (= 100%)'])
+title(ct, 'Time to Degree: Bachelor\'s Completion Within Four, Five and Six Years (Fall 2018 Cohort)', 'Institutions are ordered by six-year graduation rate. Shares sum to 100% of the entering cohort.')
+header(ct, 4, ['University','Within 4 years','Added in year 5','Added in year 6','No degree within 6 years','Total'])
 order = sorted(S, key=lambda s: -float(gr[(gr.short==s)&(gr.year==2024)].GBA6RTT.iloc[0]))
 for i, s in enumerate(order):
     r = 5+i; ct[f'A{r}'] = s; ct[f'A{r}'].font = font(color='0000FF')
@@ -237,7 +237,7 @@ ct.add_chart(stk, 'H4')
 
 # ---------------- What_If
 wi = wb.create_sheet('What_If')
-title(wi, 'What-if simulator: impact of higher first-year retention', 'Yellow cells are inputs. Uses the Benchmark regression slope. Illustrative, institution-level estimate.')
+title(wi, 'Scenario Analysis: Projected Effect of Higher First-Year Retention', 'Input cells are shaded yellow. Projections apply the regression slope estimated on the Benchmark sheet and are illustrative.')
 rows = [('Select university', 'Cincinnati', None, True),
         ('Retention improvement (percentage points)', 2, '0.0', True),
         ('Current retention (Fall 2018 cohort)', f"=INDEX(Benchmark!$T${FIRST}:$T${LAST},MATCH(C5,Benchmark!$A${FIRST}:$A${LAST},0))", PCT, False),
@@ -252,10 +252,10 @@ for k, (lab, v, nf, inp) in enumerate(rows):
     c = wi[f'C{r}']; c.value = v; c.border = BOX; c.font = font(color='0000FF' if inp else '000000', bold=True)
     if inp: c.fill = INPUT
     if nf: c.number_format = nf
-wi['E12'] = '=C5&": raising retention by "&TEXT(C6,"0.0")&" pts is associated with about "&TEXT(C12,"#,##0")&" more graduates per entering class."'
+wi['E12'] = '="For "&C5&", a "&TEXT(C6,"0.0")&"-point increase in first-year retention is associated with approximately "&TEXT(C12,"#,##0")&" additional graduates per entering class."'
 wi['E12'].font = font(italic=True, color='1F4A3A', bold=True)
-wi['A15'] = 'How to use: pick a university in C5 and type a retention change in C6. Projected values update automatically.'
-wi['A16'] = 'Caveat: the slope comes from a 13-university, institution-level comparison; it describes association, not a guaranteed effect.'
+wi['A15'] = 'Instructions: select an institution in C5 and enter a retention change (0–10 percentage points) in C6.'
+wi['A16'] = 'Limitation: the slope is estimated from an institution-level comparison of 13 universities and describes an association, not a causal effect.'
 for a in ('A15','A16'): wi[a].font = font(italic=True, color='435549')
 widths(wi, {'A':46,'B':2,'C':16,'D':2,'E':70})
 dv1 = DataValidation(type='list', formula1=f'=Benchmark!$A${FIRST}:$A${LAST}', allow_blank=False); wi.add_data_validation(dv1); dv1.add('C5')
@@ -263,7 +263,7 @@ dv2 = DataValidation(type='decimal', operator='between', formula1='0', formula2=
 
 # ---------------- QA_Checks
 qa = wb.create_sheet('QA_Checks')
-title(qa, 'Data quality checks', 'Run before any number reaches leadership. Every check is a live formula on the Data sheets.')
+title(qa, 'Data Quality Assurance', 'Automated validation checks applied to the source tables prior to analysis and reporting.')
 header(qa, 4, ['Check','Result','Expected','Status'])
 checks = [
  ('Retention rows (13 universities × 7 years)', f'=COUNTA({R_("A")})', 91),
@@ -293,8 +293,8 @@ widths(qa, {'A':52,'B':12,'C':11,'D':12})
 db = wb.create_sheet('Dashboard', 0)
 db.sheet_view.showGridLines = False
 db['B1'] = 'Student Success Benchmarking: Ohio Public Universities'; db['B1'].font = font(size=18, bold=True, color='1F4A3A')
-db['B2'] = 'Interactive Excel dashboard · IPEDS (NCES) · Choose a university in the yellow cell; every tile, chart and sentence updates.'; db['B2'].font = font(italic=True, color='435549')
-db['B4'] = 'University:'; db['B4'].font = font(bold=True, size=11)
+db['B2'] = 'Source: IPEDS, National Center for Education Statistics. Select an institution in cell C4 to update all indicators, charts and the summary statement.'; db['B2'].font = font(italic=True, color='435549')
+db['B4'] = 'Institution:'; db['B4'].font = font(bold=True, size=11)
 db['C4'] = 'Cincinnati'; db['C4'].fill = INPUT; db['C4'].font = font(bold=True, size=12, color='0000FF'); db['C4'].border = BOX
 dv = DataValidation(type='list', formula1=f'=Benchmark!$A${FIRST}:$A${LAST}', allow_blank=False); db.add_data_validation(dv); dv.add('C4')
 db['E4'] = f'=INDEX(Data_Retention!$A$5:$A${DR_LAST},1)&""'; db['E4'] = '=C4&" · "&INDEX(Benchmark!$B$5:$B$17,MATCH(C4,Benchmark!$A$5:$A$17,0))&" university"'
@@ -314,7 +314,7 @@ for col, lab, val, nf, sub in tiles:
     db[f'{col}7'] = val; db[f'{col}7'].number_format = nf; db[f'{col}7'].font = font(size=20, bold=True, color='1F4A3A'); db[f'{col}7'].alignment = CENTER
     db[f'{col}8'] = sub; db[f'{col}8'].font = font(size=9, bold=True, color='1F5FB4'); db[f'{col}8'].alignment = CENTER
 db.row_dimensions[7].height = 32
-db['B10'] = ('="So what: "&$C$4&" retained "&TEXT('+M("C")+',"0%")&" of its Fall 2023 first-year students (rank #"&'+M("D")+'&") and graduated "&TEXT('+M("K")+',"0%")&" of its Fall 2018 cohort within six years, "&TEXT(ABS('+M("V")+'),"0.0")&" pts "&IF('+M("V")+'>=0,"above","below")&" what its retention predicts."')
+db['B10'] = ('="Summary: "&$C$4&" retained "&TEXT('+M("C")+',"0%")&" of its Fall 2023 first-year students (rank #"&'+M("D")+'&") and graduated "&TEXT('+M("K")+',"0%")&" of its Fall 2018 cohort within six years, "&TEXT(ABS('+M("V")+'),"0.0")&" percentage points "&IF('+M("V")+'>=0,"above","below")&" what its retention predicts."')
 db['B10'].font = font(bold=True, color='1F4A3A', size=11); db.merge_cells('B10:O10'); db['B10'].alignment = Alignment(wrap_text=True, vertical='center'); db.row_dimensions[10].height = 34
 # chart data block (columns R:U)
 db['X4'] = 'Chart data (formulas)'; db['X4'].font = font(bold=True, color='435549')
@@ -367,21 +367,21 @@ db.add_chart(sc2, 'B31')
 # ---------------- Findings
 fd = wb.create_sheet('Findings', 1)
 fd.sheet_view.showGridLines = False
-title(fd, 'Key findings and recommendations for leadership', 'Numbers are linked to the Benchmark sheet, so they update with the data.')
+title(fd, 'Key Findings and Recommendations', 'Figures in this sheet are linked to the Benchmark and Insights sheets and update with the underlying data.')
 B = lambda col, s='Cincinnati': f'INDEX(Benchmark!${col}${FIRST}:${col}${LAST},MATCH("{s}",Benchmark!$A${FIRST}:$A${LAST},0))'
 lines = [
- ('FINDING 1 · Retention is the strongest early signal', f'="Across the 13 universities, first-year retention of the Fall 2018 cohort explains "&TEXT(Benchmark!C{LAST+7},"0%")&" of the variation in its six-year graduation (r = "&TEXT(Benchmark!C{LAST+6},"0.00")&"). Each extra point of retention lines up with about "&TEXT(Benchmark!C{LAST+8},"0.0")&" points of graduation."'),
- ('FINDING 2 · UC grew fastest while holding retention', f'="UC\'s entering class grew "&TEXT({B("G")},"0%")&" (Fall 2018 to Fall 2024), rank #"&{B("H")}&" in Ohio, versus "&TEXT(Benchmark!G{s1},"+0.0%")&" for all 13 combined. Retention held at "&TEXT({B("C")},"0%")&" (rank #"&{B("D")}&")."'),
- ('FINDING 3 · The four-year rate understates UC', f'="UC graduates "&TEXT({B("I")},"0%")&" in four years (rank #"&{B("L")}&") but "&TEXT({B("J")},"0%")&" in five and "&TEXT({B("K")},"0%")&" in six (rank #"&{B("M")}&"). Its year-five gain of "&TEXT({B("O")},"0")&" pts is the largest in Ohio, consistent with five-year co-op programs."'),
- ('FINDING 4 · Completion gaps are narrowing at UC', f'="Pell recipients at UC graduate at "&TEXT({B("P")},"0%")&" vs. "&TEXT({B("Q")},"0%")&" for students with neither Pell nor a Subsidized Loan, a "&TEXT({B("R")},"0")&"-pt gap (rank #"&{B("S")}&" smallest). Across Ohio, gaps range from "&TEXT(MIN(Benchmark!R{FIRST}:R{LAST}),"0")&" to "&TEXT(MAX(Benchmark!R{FIRST}:R{LAST}),"0")&" pts."'),
- ('FINDING 5 · Most non-completers are lost after year one', "=SUBSTITUTE(Insights!A20,\"Insight: \",\"\")"),
- ('FINDING 6 · Enrollment is consolidating', "=SUBSTITUTE(Insights!A56,\"Insight: \",\"\")"),
- ('FINDING 7 · Growth has not cost much retention', "=SUBSTITUTE(Insights!A78,\"Insight: \",\"\")"),
- ('RECOMMENDATION 1', '="Use first-year retention as the early-warning metric, with term-by-term persistence reports by college and student group."'),
- ('RECOMMENDATION 2', '="Grow advising and first-year support capacity with the entering class; track second-year persistence for the Fall 2022–2024 cohorts."'),
- ('RECOMMENDATION 3', '="Report five- and six-year graduation rates alongside the four-year rate in benchmarks and board materials."'),
- ('RECOMMENDATION 4', '="Use student-level data to understand completion gaps by student group, and learn from peers with the smallest gaps (Miami, Ohio State)."'),
- ('WHAT-IF', f'=What_If!E12'),
+ ('Finding 1. First-year retention is the strongest early indicator of completion', f'="Across the 13 institutions, first-year retention of the Fall 2018 cohort accounts for "&TEXT(Benchmark!C{LAST+7},"0%")&" of the variation in its six-year graduation (r = "&TEXT(Benchmark!C{LAST+6},"0.00")&"). Each additional percentage point of retention is associated with approximately "&TEXT(Benchmark!C{LAST+8},"0.0")&" points of six-year graduation."'),
+ ('Finding 2. The University of Cincinnati recorded the largest enrollment growth while sustaining retention', f'="The University of Cincinnati\'s first-time entering class grew by "&TEXT({B("G")},"0%")&" between Fall 2018 and Fall 2024, ranking #"&{B("H")}&" in Ohio, versus "&TEXT(Benchmark!G{s1},"+0.0%")&" for the 13 institutions combined. First-year retention remained at "&TEXT({B("C")},"0%")&" (rank #"&{B("D")}&")."'),
+ ('Finding 3. The four-year graduation rate understates completion at the University of Cincinnati', f'="The University of Cincinnati graduates "&TEXT({B("I")},"0%")&" in four years (rank #"&{B("L")}&") but "&TEXT({B("J")},"0%")&" in five and "&TEXT({B("K")},"0%")&" in six (rank #"&{B("M")}&"). Its year-five gain of "&TEXT({B("O")},"0")&" pts is the largest in Ohio, consistent with five-year co-op programs."'),
+ ('Finding 4. The Pell completion gap at the University of Cincinnati is among the smallest in Ohio', f'="Pell Grant recipients at the University of Cincinnati graduate at "&TEXT({B("P")},"0%")&" vs. "&TEXT({B("Q")},"0%")&" for students with neither Pell nor a Subsidized Loan, a "&TEXT({B("R")},"0")&"-pt gap (rank #"&{B("S")}&" smallest). Across Ohio, gaps range from "&TEXT(MIN(Benchmark!R{FIRST}:R{LAST}),"0")&" to "&TEXT(MAX(Benchmark!R{FIRST}:R{LAST}),"0")&" pts."'),
+ ('Finding 5. Most non-completers leave after the first year', "=SUBSTITUTE(Insights!A20,\"Interpretation: \",\"\")"),
+ ('Finding 6. First-time enrollment is concentrating at the two largest research universities', "=SUBSTITUTE(Insights!A56,\"Interpretation: \",\"\")"),
+ ('Finding 7. Enrollment growth has not been associated with a material loss in retention', "=SUBSTITUTE(Insights!A78,\"Interpretation: \",\"\")"),
+ ('Recommendation 1', '="Adopt first-year retention as the primary early-warning indicator, supported by term-to-term persistence reporting by college and student population."'),
+ ('Recommendation 2', '="Align advising and first-year support capacity with enrollment growth, and monitor second- and third-year persistence for the Fall 2022–2024 cohorts."'),
+ ('Recommendation 3', '="Report five- and six-year graduation rates alongside the four-year rate in peer benchmarks and governance reporting, particularly for co-op programs."'),
+ ('Recommendation 4', '="Examine completion gaps by student population using unit-record data, and review practices at peer institutions with the smallest gaps (Miami, Ohio State)."'),
+ ('Scenario', f'=What_If!E12'),
 ]
 r = 4
 for lab, fm in lines:
@@ -395,12 +395,12 @@ widths(fd, {c: 12 for c in 'ABCDEFGHIJKL'})
 # ---------------- Insights (critical thinking)
 it = wb.create_sheet('Insights', 2)
 it.sheet_view.showGridLines = False
-title(it, 'Deeper insights: beyond the headline rates', 'Four analyses that test the headline findings. All values are formulas linked to Benchmark and the Data sheets.')
+title(it, 'Supplementary Analyses', 'Four analyses that examine the headline results in greater depth. All values are calculated from the Benchmark and Data sheets.')
 rd = {s: float(ret[(ret.short==s)&(ret.year==2019)].RET_PCF.iloc[0]) for s in S}
 g6 = {s: float(gr[(gr.short==s)&(gr.year==2024)].GBA6RTT.iloc[0]) for s in S}
 BM = lambda col, a: f'INDEX(Benchmark!${col}${FIRST}:${col}${LAST},MATCH({a},Benchmark!$A${FIRST}:$A${LAST},0))'
 # A. Leakage
-it['A4'] = 'A. Where students are lost: before or after year one? (Fall 2018 cohort)'; it['A4'].font = font(bold=True, size=12, color='1F4A3A')
+it['A4'] = 'A. Timing of attrition: students lost before versus after the first year (Fall 2018 cohort)'; it['A4'].font = font(bold=True, size=12, color='1F4A3A')
 header(it, 5, ['University','Graduated within 6 yrs','Returned for year 2, no degree in 6 yrs','Left after year 1','Share of non-completers lost AFTER year 1'])
 lorder = sorted(S, key=lambda s: -(rd[s]-g6[s]))
 for i, u in enumerate(lorder):
@@ -416,11 +416,11 @@ ch.add_data(Reference(it, min_col=2, max_col=4, min_row=5, max_row=LA), titles_f
 for ser, col in zip(ch.series, ['1F5FB4','F4A261','B3400C']): ser.graphicalProperties.solidFill = col; ser.graphicalProperties.line.solidFill = 'FFFFFF'
 ch.gapWidth = 40; ch.y_axis.number_format = '0%'; ch.x_axis.scaling.orientation = 'maxMin'; ch.width = 19; ch.height = 10; ch.legend.position = 'b'; fix_chart(ch)
 it.add_chart(ch, 'G4')
-it[f'A{LA+2}'] = f'="Insight: At Cincinnati, "&TEXT({BM("T",chr(34)+"Cincinnati"+chr(34))}-{BM("K",chr(34)+"Cincinnati"+chr(34))},"0%")&" of students returned for year two but did not finish within six years, versus "&TEXT(1-{BM("T",chr(34)+"Cincinnati"+chr(34))},"0%")&" who left after year one. More than half of non-completers are lost AFTER year one, so first-year retention alone is not enough: second- and third-year persistence also need monitoring."'
+it[f'A{LA+2}'] = f'="Interpretation: At the University of Cincinnati, "&TEXT({BM("T",chr(34)+"Cincinnati"+chr(34))}-{BM("K",chr(34)+"Cincinnati"+chr(34))},"0%")&" of students returned for a second year but did not complete a degree within six years, compared with "&TEXT(1-{BM("T",chr(34)+"Cincinnati"+chr(34))},"0%")&" who left after the first year. More than half of non-completers therefore leave after the first year, indicating that first-year retention should be complemented by monitoring of second- and third-year persistence."'
 it[f'A{LA+2}'].font = font(bold=True, color='1F4A3A'); it.merge_cells(f'A{LA+2}:E{LA+4}'); it[f'A{LA+2}'].alignment = Alignment(wrap_text=True, vertical='top')
 # B. Over/under performers
 b0 = LA+7
-it[f'A{b0}'] = 'B. Who graduates more (or fewer) students than their retention predicts?'; it[f'A{b0}'].font = font(bold=True, size=12, color='1F4A3A')
+it[f'A{b0}'] = 'B. Institutional performance relative to the retention-based model (actual minus expected six-year graduation)'; it[f'A{b0}'].font = font(bold=True, size=12, color='1F4A3A')
 header(it, b0+1, ['University','Actual − expected (pts)','Above expected','Below expected'])
 vres = {s: g6[s] - (100*float(0)) for s in S}
 import numpy as np
@@ -436,13 +436,13 @@ rc.add_data(Reference(it, min_col=3, max_col=4, min_row=b0+1, max_row=LB), title
 rc.series[0].graphicalProperties.solidFill = '1F5FB4'; rc.series[1].graphicalProperties.solidFill = 'E8590C'
 rc.gapWidth = 40; rc.x_axis.scaling.orientation = 'maxMin'; rc.x_axis.tickLblPos = 'low'; rc.y_axis.number_format = '+0;-0;0'; rc.width = 19; rc.height = 10; rc.legend.position = 'b'; fix_chart(rc)
 it.add_chart(rc, f'G{b0}')
-it[f'A{LB+2}'] = ('Insight: Ohio State, Miami and Central State graduate more students than their retention predicts; Shawnee State, Cleveland State and '
-                  'Youngstown State graduate fewer, which points to losses in later years. Cincinnati performs close to expectation. '
-                  'These are the peers to study for upper-year persistence practices.')
+it[f'A{LB+2}'] = ('Interpretation: Ohio State, Miami and Central State graduate more students than their first-year retention predicts, whereas Shawnee State, '
+                  'Cleveland State and Youngstown State graduate fewer, indicating attrition in later years. The University of Cincinnati performs close to '
+                  'expectation. Institutions above the line merit review for upper-year persistence practices.')
 it[f'A{LB+2}'].font = font(bold=True, color='1F4A3A'); it.merge_cells(f'A{LB+2}:E{LB+4}'); it[f'A{LB+2}'].alignment = Alignment(wrap_text=True, vertical='top')
 # C. Concentration
 c0 = LB+7
-it[f'A{c0}'] = "C. Concentration: Ohio State and UC's share of all new students at Ohio's public universities"; it[f'A{c0}'].font = font(bold=True, size=12, color='1F4A3A')
+it[f'A{c0}'] = "C. Enrollment concentration: share of first-time students enrolled at Ohio State and the University of Cincinnati"; it[f'A{c0}'].font = font(bold=True, size=12, color='1F4A3A')
 header(it, c0+1, ['Fall','Ohio State','Cincinnati','Other 11 universities','Ohio State + UC'])
 for i, y in enumerate(range(2018, 2025)):
     r = c0+2+i; it[f'A{r}'] = y; it[f'A{r}'].font = font(color='0000FF')
@@ -457,11 +457,11 @@ cc.add_data(Reference(it, min_col=2, max_col=4, min_row=c0+1, max_row=LC), title
 for ser, col in zip(cc.series, ['BB0000','1F5FB4','C9D1C6']): ser.graphicalProperties.solidFill = col; ser.graphicalProperties.line.solidFill = 'FFFFFF'
 cc.gapWidth = 40; cc.y_axis.number_format = '0%'; cc.width = 19; cc.height = 10; cc.legend.position = 'b'; fix_chart(cc)
 it.add_chart(cc, f'G{c0}')
-it[f'A{LC+2}'] = f'="Insight: Ohio State and UC enrolled "&TEXT(E{c0+2},"0.0%")&" of new students in Fall 2018 and "&TEXT(E{LC},"0.0%")&" in Fall 2024. UC alone rose from "&TEXT(C{c0+2},"0.0%")&" to "&TEXT(C{LC},"0.0%")&". Enrollment is consolidating at the two largest research universities while most regional publics shrink."'
+it[f'A{LC+2}'] = f'="Interpretation: Ohio State and the University of Cincinnati enrolled "&TEXT(E{c0+2},"0.0%")&" of new students in Fall 2018 and "&TEXT(E{LC},"0.0%")&" in Fall 2024. The University of Cincinnati\'s share alone rose from "&TEXT(C{c0+2},"0.0%")&" to "&TEXT(C{LC},"0.0%")&". First-time enrollment is consolidating at the two largest research universities while most regional institutions decline."'
 it[f'A{LC+2}'].font = font(bold=True, color='1F4A3A'); it.merge_cells(f'A{LC+2}:E{LC+4}'); it[f'A{LC+2}'].alignment = Alignment(wrap_text=True, vertical='top')
 # D. Growth vs retention
 d0 = LC+7
-it[f'A{d0}'] = 'D. Did fast growth cost retention?'; it[f'A{d0}'].font = font(bold=True, size=12, color='1F4A3A')
+it[f'A{d0}'] = 'D. Relationship between enrollment growth and change in first-year retention'; it[f'A{d0}'].font = font(bold=True, size=12, color='1F4A3A')
 header(it, d0+1, ['University','Class growth F18→F24','Retention change F17→F23 (pts)'])
 for i, u in enumerate(S):
     r = d0+2+i; it[f'A{r}'] = u; it[f'A{r}'].font = font(color='0000FF')
@@ -475,38 +475,206 @@ sg = Series(Reference(it, min_col=3, min_row=d0+2, max_row=LD), Reference(it, mi
 sg.marker = Marker('circle', size=8); sg.marker.graphicalProperties.solidFill = '2DB88A'; sg.marker.graphicalProperties.line.solidFill = 'FFFFFF'; sg.graphicalProperties.line.noFill = True
 gs.series.append(sg); gs.x_axis.number_format = '0%'; gs.legend = None; gs.width = 19; gs.height = 10; fix_chart(gs)
 it.add_chart(gs, f'G{d0}')
-it[f'A{LD+3}'] = f'="Insight: Growth and retention change are only weakly related (r = "&TEXT(B{LD+1},"0.00")&"). UC (+23% class) and Ohio State (+20%) each slipped just 1 pt in retention, while shrinking universities did not gain much retention. Growth has not come at a large retention cost, but capacity must keep pace."'
+it[f'A{LD+3}'] = f'="Interpretation: Enrollment growth and change in retention are weakly related (r = "&TEXT(B{LD+1},"0.00")&"). The University of Cincinnati (+23%) and Ohio State (+20%) each declined by one point in retention, while contracting institutions did not record comparable gains. Growth has not been associated with a material loss in retention; however, student support capacity should keep pace with enrollment."'
 it[f'A{LD+3}'].font = font(bold=True, color='1F4A3A'); it.merge_cells(f'A{LD+3}:E{LD+5}'); it[f'A{LD+3}'].alignment = Alignment(wrap_text=True, vertical='top')
 widths(it, {'A':20,'B':16,'C':20,'D':16,'E':22})
-# ---------------- Read_Me
-rm = wb.create_sheet('Read_Me', 2)
+
+# ---------------- Raw IPEDS extracts, institutions, dictionary
+import os
+RAWDIR = os.path.join(os.path.dirname(DATA), 'raw')
+def srcfile(prefix, y):
+    rv = f'{prefix}{y}_rv.csv'
+    return rv if os.path.exists(os.path.join(RAWDIR, rv)) else f'{prefix}{y}.csv'
+uid = dict(zip(inst.short, inst.UNITID))
+rr_ = wb.create_sheet('Raw_IPEDS_Retention')
+title(rr_, 'Raw IPEDS Extract: Fall Enrollment Part D (EF D)', 'Values exactly as published by NCES, using original IPEDS variable names. Source files are listed for each record.')
+header(rr_, 4, ['UNITID','INSTNM','Source file','Report year','RRFTCTA','RET_NMF','RET_PCF','GRCOHRT','STUFACR'])
+r = 5
+for _, x in ret.sort_values(['short','year']).iterrows():
+    vals = [int(x.UNITID), names[x.short], srcfile('ef', int(x.year))+'' if False else srcfile('ef', int(x.year)).replace('.csv','').replace('ef','EF').upper()+'.csv' if False else (srcfile('ef', int(x.year)).replace('ef','EF',1).replace('d','D',1) if True else ''),
+            int(x.year), int(x.RRFTCTA), int(x.RET_NMF), int(x.RET_PCF), int(x.GRCOHRT), int(x.STUFACR)]
+    for j, v in enumerate(vals, 1):
+        c = rr_.cell(row=r, column=j, value=v); c.font = font(color='0000FF'); c.border = BOX
+    r += 1
+RR_LAST = r-1
+widths(rr_, {'A':10,'B':44,'C':18,'D':11,'E':10,'F':10,'G':10,'H':10,'I':10}); rr_.freeze_panes = 'A5'; rr_.auto_filter.ref = f'A4:I{RR_LAST}'
+rg_ = wb.create_sheet('Raw_IPEDS_Graduation')
+title(rg_, 'Raw IPEDS Extract: Derived Graduation Rates (DRVGR)', 'Values exactly as published by NCES, using original IPEDS variable names. Rates are whole-number percentages.')
+header(rg_, 4, ['UNITID','INSTNM','Source file','Report year','GBA4RTT','GBA5RTT','GBA6RTT','PGBA6RT','SSBA6RT','NRBA6RT'])
+r = 5
+for _, x in gr.sort_values(['short','year']).iterrows():
+    vals = [int(x.UNITID), names[x.short], srcfile('drvgr', int(x.year)).replace('drvgr','DRVGR'), int(x.year),
+            int(x.GBA4RTT), int(x.GBA5RTT), int(x.GBA6RTT), int(x.PGBA6RT), int(x.SSBA6RT), int(x.NRBA6RT)]
+    for j, v in enumerate(vals, 1):
+        c = rg_.cell(row=r, column=j, value=v); c.font = font(color='0000FF'); c.border = BOX
+    r += 1
+RG_LAST = r-1
+widths(rg_, {'A':10,'B':44,'C':20,'D':11,'E':10,'F':10,'G':10,'H':10,'I':10,'J':10}); rg_.freeze_panes = 'A5'; rg_.auto_filter.ref = f'A4:J{RG_LAST}'
+io_ = wb.create_sheet('Institutions')
+title(io_, 'Institution Directory (IPEDS HD2023)', 'Peer group: Ohio public four-year main campuses enrolling first-time undergraduates (13 institutions).')
+header(io_, 4, ['UNITID','Institution name (INSTNM)','Short name','Carnegie code (C21BASIC)','Carnegie classification','Latitude','Longitude'])
+cl = {15:'Doctoral: Very High Research (R1)',16:'Doctoral: High Research (R2)',18:"Master's: Larger Programs",20:"Master's: Small Programs",22:'Baccalaureate/Associate'}
+for i, (_, x) in enumerate(inst.sort_values('short').iterrows()):
+    r = 5+i
+    for j, v in enumerate([int(x.UNITID), x.INSTNM, x.short, int(x.C21BASIC), cl.get(int(x.C21BASIC), ''), round(x.LATITUDE,4), round(x.LONGITUD,4)], 1):
+        c = io_.cell(row=r, column=j, value=v); c.font = font(color='0000FF'); c.border = BOX
+io_[f'A{5+len(inst)+1}'] = 'Excluded: Northeast Ohio Medical University (graduate and professional programs only); regional and branch campuses.'
+io_[f'A{5+len(inst)+1}'].font = font(italic=True, size=9, color='435549')
+widths(io_, {'A':10,'B':46,'C':18,'D':14,'E':34,'F':10,'G':11})
+dd = wb.create_sheet('Data_Dictionary')
+title(dd, 'Data Dictionary', 'Definitions of IPEDS variables and derived measures used in this workbook.')
+header(dd, 4, ['Variable / measure','Source','Definition'])
+defs = [
+ ('RRFTCTA','EF D','Full-time adjusted fall cohort from the prior year (denominator of the retention rate).'),
+ ('RET_NMF','EF D','Students from the full-time adjusted prior-year cohort enrolled in the current fall (numerator of the retention rate).'),
+ ('RET_PCF','EF D','Full-time first-year retention rate (%).'),
+ ('GRCOHRT','EF D','First-time, full-time degree/certificate-seeking undergraduates entering in the report-year fall.'),
+ ('STUFACR','EF D','Student-to-faculty ratio.'),
+ ('GBA4RTT / GBA5RTT / GBA6RTT','DRVGR','Graduation rate, bachelor\'s-seeking cohort, within 4, 5 and 6 years (100%, 125% and 150% of normal time).'),
+ ('PGBA6RT','DRVGR','Six-year bachelor\'s graduation rate for Pell Grant recipients.'),
+ ('SSBA6RT','DRVGR','Six-year rate for Subsidized Direct Loan recipients who did not receive a Pell Grant.'),
+ ('NRBA6RT','DRVGR','Six-year rate for students who received neither a Pell Grant nor a Subsidized Direct Loan.'),
+ ('Entering fall (retention)','Derived','Report year − 1. EF2019D therefore describes the Fall 2018 entering cohort.'),
+ ('Entering fall (graduation)','Derived','Report year − 6. DRVGR2024 therefore describes the Fall 2018 entering cohort.'),
+ ('Cohort-weighted Ohio retention','Derived','Sum of RET_NMF ÷ sum of RRFTCTA across the 13 institutions.'),
+ ('Year-five gain','Derived','Five-year minus four-year graduation rate, in percentage points.'),
+ ('Pell gap','Derived','NRBA6RT minus PGBA6RT, in percentage points.'),
+ ('Expected six-year rate','Derived','Intercept + slope × first-year retention, from the linear model on the Benchmark sheet.'),
+ ('Actual − expected','Derived','Observed six-year rate minus expected rate (model residual), in percentage points.'),
+]
+for k, (v, src, d) in enumerate(defs):
+    r = 5+k; dd[f'A{r}'] = v; dd[f'B{r}'] = src; dd[f'C{r}'] = d
+    for col in 'ABC': dd[f'{col}{r}'].border = BOX; dd[f'{col}{r}'].font = font(bold=(col=='A')); dd[f'{col}{r}'].alignment = Alignment(wrap_text=True, vertical='top')
+widths(dd, {'A':30,'B':10,'C':100})
+# lineage checks on QA sheet
+lin = [
+ ('Clean retention table matches raw IPEDS (cohort, retained, rate)',
+  f'=SUMPRODUCT(--(Data_Retention!E5:E{DR_LAST}<>Raw_IPEDS_Retention!E5:E{RR_LAST}))+SUMPRODUCT(--(Data_Retention!F5:F{DR_LAST}<>Raw_IPEDS_Retention!F5:F{RR_LAST}))+SUMPRODUCT(--(ROUND(Data_Retention!G5:G{DR_LAST}*100,0)<>Raw_IPEDS_Retention!G5:G{RR_LAST}))', 0),
+ ('Clean graduation table matches raw IPEDS (4-, 5-, 6-year and Pell rates)',
+  f'=SUMPRODUCT(--(ROUND(Data_Graduation!E5:E{DG_LAST}*100,0)<>Raw_IPEDS_Graduation!E5:E{RG_LAST}))+SUMPRODUCT(--(ROUND(Data_Graduation!F5:F{DG_LAST}*100,0)<>Raw_IPEDS_Graduation!F5:F{RG_LAST}))+SUMPRODUCT(--(ROUND(Data_Graduation!G5:G{DG_LAST}*100,0)<>Raw_IPEDS_Graduation!G5:G{RG_LAST}))+SUMPRODUCT(--(ROUND(Data_Graduation!H5:H{DG_LAST}*100,0)<>Raw_IPEDS_Graduation!H5:H{RG_LAST}))', 0),
+]
+base = QA_LAST
+qa.insert_rows(QA_LAST+1, amount=len(lin))
+for k, (lab, fm, exp) in enumerate(lin):
+    r = base+1+k; qa[f'A{r}'] = lab; qa[f'B{r}'] = fm; qa[f'C{r}'] = exp; qa[f'D{r}'] = f'=IF(B{r}=C{r},"PASS","FAIL")'
+    for col in 'ABCD': qa[f'{col}{r}'].border = BOX; qa[f'{col}{r}'].font = font()
+    for col in 'BCD': qa[f'{col}{r}'].alignment = CENTER
+QA2 = base+len(lin)
+qa[f'D{QA2+2}'] = f'=IF(COUNTIF(D5:D{QA2},"PASS")={len(checks)+len(lin)},"ALL PASS","REVIEW")'
+qa.conditional_formatting.add(f'D{base+1}:D{QA2+2}', FormulaRule(formula=[f'ISNUMBER(SEARCH("PASS",D{base+1}))'], fill=PatternFill('solid', fgColor='D7F0DD'), font=Font(name=F, color='1E7A3C', bold=True)))
+
+# ---------------- Visual_Analysis
+from openpyxl.chart import BubbleChart
+from openpyxl.chart.marker import DataPoint
+va = wb.create_sheet('Visual_Analysis')
+va.sheet_view.showGridLines = False
+title(va, 'Visual Analysis', 'Advanced views of the benchmark. Chart data tables appear to the left of each chart; all values are formulas.')
+# 1. bubble chart grouped
+va['A4'] = '1. Retention, completion and scale (Fall 2018 cohort; bubble area = Fall 2024 entering class)'; va['A4'].font = font(bold=True, size=12, color='1F4A3A')
+header(va, 5, ['Group','Institution','First-year retention','Six-year graduation','Entering class F24'])
+groups = [('University of Cincinnati', ['Cincinnati']), ('Other R1', [x for x in S if car[x]=='R1' and x!='Cincinnati']),
+          ('R2', [x for x in S if car[x]=='R2']), ("Master's / other", [x for x in S if car[x] not in ('R1','R2')])]
+r = 6; spans = []
+for gname, mem in groups:
+    st = r
+    for u in mem:
+        va[f'A{r}'] = gname; va[f'B{r}'] = u
+        va[f'C{r}'] = f'={BM("T", f"$B{r}")}'; va[f'D{r}'] = f'={BM("K", f"$B{r}")}'; va[f'E{r}'] = f'={BM("F", f"$B{r}")}'
+        va[f'C{r}'].number_format = PCT; va[f'D{r}'].number_format = PCT; va[f'E{r}'].number_format = INT
+        for col in 'ABCDE': va[f'{col}{r}'].border = BOX; va[f'{col}{r}'].font = font(color='0000FF' if col in 'AB' else '000000')
+        r += 1
+    spans.append((gname, st, r-1))
+BL = r-1
+bub = BubbleChart(); bub.style = 18; bub.title = 'First-year retention vs. six-year graduation, sized by entering class'
+for (gname, st, en), col in zip(spans, ['E8590C','1F5FB4','2DB88A','9AA1AD']):
+    se = Series(values=Reference(va, min_col=4, min_row=st, max_row=en), xvalues=Reference(va, min_col=3, min_row=st, max_row=en),
+                zvalues=Reference(va, min_col=5, min_row=st, max_row=en), title=gname)
+    se.graphicalProperties.solidFill = col; se.graphicalProperties.line.solidFill = 'FFFFFF'
+    bub.series.append(se)
+bub.x_axis.title = 'First-year retention'; bub.y_axis.title = 'Six-year graduation'; bub.x_axis.number_format = '0%'; bub.y_axis.number_format = '0%'
+bub.x_axis.scaling.min = 0.4; bub.x_axis.scaling.max = 1.0; bub.y_axis.scaling.min = 0.1; bub.y_axis.scaling.max = 1.0
+bub.bubbleScale = 60; bub.width = 20; bub.height = 11; bub.legend.position = 'b'; fix_chart(bub)
+va.add_chart(bub, 'G4')
+# 2. waterfall for selected institution
+w0 = max(BL+3, 28)
+va[f'A{w0}'] = '2. Cohort flow: progression of 100 entering students (institution selected on the Dashboard)'; va[f'A{w0}'].font = font(bold=True, size=12, color='1F4A3A')
+va[f'A{w0+1}'] = 'Institution:'; va[f'B{w0+1}'] = '=Dashboard!C4'; va[f'B{w0+1}'].font = font(bold=True, color='1F5FB4')
+header(va, w0+2, ['Stage','Base','Students per 100'])
+T = BM('T','$B$'+str(w0+1)); K4 = BM('I','$B$'+str(w0+1)); K5 = BM('J','$B$'+str(w0+1)); K6 = BM('K','$B$'+str(w0+1))
+stages = [('Entering cohort','=0','=100'), ('Left after year 1', f'=100*{T}', f'=100*(1-{T})'), ('Returned for year 2','=0', f'=100*{T}'),
+          ('No degree within 6 years', f'=100*{K6}', f'=100*({T}-{K6})'), ('Graduated in 4 years','=0', f'=100*{K4}'),
+          ('Graduated in year 5', f'=100*{K4}', f'=100*({K5}-{K4})'), ('Graduated in year 6', f'=100*{K5}', f'=100*({K6}-{K5})'), ('Total graduated within 6 years','=0', f'=100*{K6}')]
+for k, (lab, b_, v_) in enumerate(stages):
+    r = w0+3+k; va[f'A{r}'] = lab; va[f'B{r}'] = b_; va[f'C{r}'] = v_
+    for col in 'ABC': va[f'{col}{r}'].border = BOX
+    va[f'B{r}'].number_format = '0'; va[f'C{r}'].number_format = '0'
+WL = w0+3+len(stages)-1
+wf = BarChart(); wf.type = 'col'; wf.grouping = 'stacked'; wf.overlap = 100; wf.gapWidth = 50
+wf.title = 'Cohort flow per 100 entering students (Fall 2018 cohort)'
+wf.add_data(Reference(va, min_col=2, max_col=3, min_row=w0+2, max_row=WL), titles_from_data=True)
+wf.set_categories(Reference(va, min_col=1, min_row=w0+3, max_row=WL))
+wf.series[0].graphicalProperties.noFill = True; wf.series[0].graphicalProperties.line.noFill = True
+cols_ = ['4A5A52','E8590C','4D9BFF','F4A261','A9D0FF','5EA2EA','1F5FB4','1F4A3A']
+for idx, c_ in enumerate(cols_):
+    dp = DataPoint(idx=idx); dp.graphicalProperties.solidFill = c_; dp.graphicalProperties.line.solidFill = c_; wf.series[1].dPt.append(dp)
+wf.dataLabels = DataLabelList(); wf.legend = None; wf.y_axis.scaling.min = 0; wf.y_axis.scaling.max = 100; wf.y_axis.title = 'Students per 100'
+wf.width = 20; wf.height = 11; fix_chart(wf)
+wf.series[0].dLbls = None
+from openpyxl.chart.label import DataLabelList as DLL
+wf.dataLabels = None; wf.series[1].dLbls = DLL(); wf.series[1].dLbls.showVal = True; wf.series[1].dLbls.showSerName=False; wf.series[1].dLbls.showCatName=False; wf.series[1].dLbls.showLegendKey=False
+va.add_chart(wf, f'G{w0}')
+# 3. bump chart
+k0 = WL+12
+va[f'A{k0}'] = '3. Rank shift across completion horizons (1 = highest graduation rate)'; va[f'A{k0}'].font = font(bold=True, size=12, color='1F4A3A')
+header(va, k0+1, ['Horizon'] + S)
+for k, (lab, col) in enumerate([('Within 4 years','I'),('Within 5 years','J'),('Within 6 years','K')]):
+    r = k0+2+k; va[f'A{r}'] = lab
+    for j, u in enumerate(S):
+        cl_ = chr(66+j) if 66+j <= 90 else 'A'+chr(66+j-26)
+        va.cell(row=r, column=2+j, value=f'=RANK({BM(col, chr(34)+u+chr(34))},Benchmark!${col}${FIRST}:${col}${LAST},0)').border = BOX
+KL = k0+4
+bp = LineChart(); bp.title = 'Rank by graduation horizon (Fall 2018 cohort)'
+bp.add_data(Reference(va, min_col=2, max_col=1+len(S), min_row=k0+1, max_row=KL), titles_from_data=True)
+bp.set_categories(Reference(va, min_col=1, min_row=k0+2, max_row=KL))
+for sr, u in zip(bp.series, S):
+    sr.smooth = False
+    if u == 'Cincinnati':
+        sr.graphicalProperties.line.solidFill = 'E8590C'; sr.graphicalProperties.line.width = 50000; sr.marker = Marker('circle', size=9)
+        sr.marker.graphicalProperties.solidFill = 'E8590C'
+    else:
+        sr.graphicalProperties.line.solidFill = 'B9C3BE'; sr.graphicalProperties.line.width = 15000; sr.marker = Marker('circle', size=5)
+        sr.marker.graphicalProperties.solidFill = 'B9C3BE'; sr.marker.graphicalProperties.line.solidFill = 'B9C3BE'
+bp.y_axis.scaling.orientation = 'maxMin'; bp.y_axis.scaling.min = 1; bp.y_axis.scaling.max = 13; bp.y_axis.majorUnit = 1; bp.y_axis.title = 'Rank among 13'
+bp.width = 20; bp.height = 11; bp.legend.position = 'r'; fix_chart(bp)
+va.add_chart(bp, f'A{KL+2}')
+widths(va, {'A':30,'B':16,'C':14,'D':14,'E':14})
+
+# ---------------- Read_Me (formal)
+rm = wb.create_sheet('Read_Me')
 rm.sheet_view.showGridLines = False
-title(rm, 'About this workbook', 'Ibrahima Aaquil, M.S. · M.S. in Engineering, Data Analytics · medina19aaquil@gmail.com')
-guide = [('Dashboard','Interactive view: pick a university in the yellow cell; tiles, charts and the summary sentence update.'),
-         ('Findings','Findings and recommendations with numbers linked live to the Benchmark sheet.'),
-         ('Benchmark','Peer table with SUMIFS lookups, ranks, rank shift, Pell gaps, and a regression model (SLOPE, INTERCEPT, CORREL, RSQ) giving expected vs. actual graduation.'),
-         ('Insights','Critical-thinking analyses: where students are lost (before vs. after year one), over/under-performers vs. the model, enrollment concentration, and growth vs. retention.'),
-         ('Retention_Trend','Heatmap of retention by entering cohort, with cohort-weighted Ohio rate.'),
-         ('Completion_Timing','100% stacked view of when students finish: 4 years, year 5, year 6, or not within 6 years.'),
-         ('What_If','Simulator: projected graduation and additional graduates from a retention improvement.'),
-         ('QA_Checks','Nine automated data-quality checks (completeness, ranges, recalculation, duplicates, ordering).'),
-         ('Data_Retention / Data_Graduation','Source data from IPEDS (blue) with formula columns (black): recalculated rates, QA flags, gains and gaps.'),
-         ('Sources','IPEDS Complete Data Files (NCES): HD2023, EF2018D–EF2024D, DRVGR2021–DRVGR2024. Revised (_rv) files used where available. 13 Ohio public main-campus universities with first-time undergraduates (NEOMED excluded as graduate-only).'),
-         ('Color conventions','Blue text = source values; black = formulas; yellow fill = inputs you can change.'),
-         ('Companion web dashboard','https://aaquil10.github.io/portfolio/ir-dashboard/')]
-header(rm, 4, ['Sheet','What it contains'])
-for k, (a, b) in enumerate(guide):
-    rr = 5+k; rm[f'A{rr}'] = a; rm[f'A{rr}'].font = font(bold=True); rm[f'A{rr}'].alignment = Alignment(vertical='top'); rm[f'B{rr}'] = b; rm[f'B{rr}'].alignment = Alignment(wrap_text=True, vertical='top')
-    rm.row_dimensions[rr].height = 30
-rm.column_dimensions['A'].width = 30; rm.column_dimensions['B'].width = 110
-for ws in wb.worksheets:
-    for row in ws.iter_rows():
-        for c in row:
-            if c.value is not None and c.font.name != F: c.font = font()
+rm['A1'] = 'Student Success Benchmarking: Ohio Public Universities'; rm['A1'].font = font(size=16, bold=True, color='1F4A3A'); rm.row_dimensions[1].height = 26
+rm['A2'] = 'Institutional Research Analytical Workbook'; rm['A2'].font = font(size=11, italic=True, color='435549')
+rm['A3'] = 'Prepared by Ibrahima Aaquil, M.S. in Engineering, Data Analytics · medina19aaquil@gmail.com'; rm['A3'].font = font(size=10, color='435549')
+sections = [
+ ('Purpose', 'This workbook benchmarks first-year retention, time to degree and completion gaps across Ohio\'s public universities, identifies the measures most closely associated with six-year completion, and summarizes implications for institutional planning.'),
+ ('Data sources', 'Integrated Postsecondary Education Data System (IPEDS), National Center for Education Statistics. Complete Data Files: HD2023 (institutional characteristics), EF2018D–EF2024D (Fall Enrollment, Part D) and DRVGR2021–DRVGR2024 (derived graduation rates). Revised (_rv) files were used where available.'),
+ ('Scope', 'Thirteen Ohio public four-year main campuses enrolling first-time undergraduates. Northeast Ohio Medical University (graduate and professional programs only) and regional or branch campuses are excluded. Retention covers the Fall 2017–Fall 2023 cohorts; graduation covers the Fall 2015–Fall 2018 cohorts.'),
+ ('Methodology', '(1) Extraction of the peer group from the IPEDS institution directory. (2) Consolidation of annual files into institution-by-year tables, with report years aligned to entering cohorts. (3) Automated validation, including recalculation of each published retention rate from its numerator and denominator and reconciliation of the clean tables with the raw extracts. (4) Benchmarking, cohort-weighted state averages, rank analysis and an ordinary least squares model of six-year graduation on first-year retention. (5) Supplementary analyses of attrition timing, model residuals, enrollment concentration and growth.'),
+ ('Workbook structure', 'Dashboard: interactive summary for a selected institution. Findings: principal findings and recommendations. Insights: supplementary analyses. Visual_Analysis: bubble chart, cohort-flow chart and rank-shift chart. Benchmark: peer comparison and regression model. Retention_Trend: retention by cohort. Completion_Timing: time-to-degree distribution. What_If: scenario analysis. QA_Checks: validation results. Data_Retention and Data_Graduation: analysis tables. Raw_IPEDS_Retention and Raw_IPEDS_Graduation: original extracts. Institutions and Data_Dictionary: reference tables.'),
+ ('Conventions', 'Blue text indicates values transcribed from IPEDS; black text indicates calculated fields; yellow shading indicates user inputs. Rates are expressed as percentages; differences are expressed in percentage points.'),
+ ('Limitations', 'IPEDS graduation rates cover first-time, full-time students only and exclude transfer and part-time students. Results are aggregate and descriptive; the regression describes an institution-level association and does not support causal or student-level inference. Small cohorts may vary from year to year.'),
+ ('Companion materials', 'Web dashboard and reproducible Python/SQL notebook: https://aaquil10.github.io/portfolio/ir-dashboard/'),
+]
+r = 5
+for h_, t_ in sections:
+    rm[f'A{r}'] = h_; rm[f'A{r}'].font = font(bold=True, size=11, color='1F4A3A'); rm[f'A{r}'].alignment = Alignment(vertical='top')
+    rm[f'B{r}'] = t_; rm[f'B{r}'].font = font(size=10); rm[f'B{r}'].alignment = Alignment(wrap_text=True, vertical='top')
+    rm.row_dimensions[r].height = max(30, 15*(len(t_)//120+1)); r += 1
+rm.column_dimensions['A'].width = 22; rm.column_dimensions['B'].width = 120
 for ws in wb.worksheets:
     ws.page_setup.orientation = 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True; ws.print_options.horizontalCentered = True
-order = ['Read_Me','Dashboard','Findings','Insights','Benchmark','Retention_Trend','Completion_Timing','What_If','QA_Checks','Data_Retention','Data_Graduation']
+order = ['Read_Me','Dashboard','Findings','Insights','Visual_Analysis','Benchmark','Retention_Trend','Completion_Timing','What_If','QA_Checks','Data_Retention','Data_Graduation','Raw_IPEDS_Retention','Raw_IPEDS_Graduation','Institutions','Data_Dictionary']
 wb._sheets = [wb[n] for n in order]
 wb.active = 1
 for ws in wb.worksheets: ws.sheet_view.tabSelected = (ws.title == 'Dashboard')
