@@ -172,8 +172,8 @@ bm.conditional_formatting.add(rng('N'), CellIsRule(operator='lessThan', formula=
 bm.conditional_formatting.add(rng('V'), CellIsRule(operator='greaterThan', formula=['2'], fill=PatternFill('solid', fgColor='D7F0DD')))
 bm.conditional_formatting.add(rng('V'), CellIsRule(operator='lessThan', formula=['-2'], fill=PatternFill('solid', fgColor='FBE0D3')))
 # charts on Benchmark
-sc = ScatterChart(); sc.title = 'Retention vs. six-year graduation (Fall 2018 cohort)'; sc.style = 13
-sc.x_axis.title = 'First-year retention'; sc.y_axis.title = 'Six-year graduation'
+sc = ScatterChart(); sc.title = 'Six-year graduation (y) vs. first-year retention (x), Fall 2018 cohort'; sc.style = 13
+
 sc.x_axis.number_format = '0%'; sc.y_axis.number_format = '0%'; sc.x_axis.scaling.min = 0.4; sc.x_axis.scaling.max = 1.0; sc.y_axis.scaling.min = 0.2; sc.y_axis.scaling.max = 0.95
 ser = Series(Reference(bm, min_col=11, min_row=FIRST, max_row=LAST), Reference(bm, min_col=20, min_row=FIRST, max_row=LAST), title='Ohio public universities')
 ser.marker = Marker(symbol='circle', size=8); ser.marker.graphicalProperties.solidFill = '257DE0'; ser.marker.graphicalProperties.line.solidFill = 'FFFFFF'
@@ -356,7 +356,7 @@ pc.series[0].graphicalProperties.solidFill = '257DE0'; pc.series[1].graphicalPro
 pc.y_axis.number_format = '0%'; pc.y_axis.scaling.min = 0; pc.y_axis.scaling.max = 1; pc.dataLabels = DataLabelList(); pc.dataLabels.showVal = True
 pc.width = 15; pc.height = 9; pc.legend.position = 'b'; fix_chart(pc)
 db.add_chart(pc, 'J31')
-sc2 = ScatterChart(); sc2.title = 'Expected vs. actual six-year graduation (all 13)'; sc2.x_axis.title = 'Expected from retention'; sc2.y_axis.title = 'Actual'
+sc2 = ScatterChart(); sc2.title = 'Actual (y) vs. expected (x) six-year graduation, 13 institutions'; 
 s2 = Series(Reference(bm, min_col=11, min_row=FIRST, max_row=LAST), Reference(bm, min_col=21, min_row=FIRST, max_row=LAST), title='Universities')
 s2.marker = Marker('circle', size=8); s2.marker.graphicalProperties.solidFill = '2DB88A'; s2.marker.graphicalProperties.line.solidFill = 'FFFFFF'; s2.graphicalProperties.line.noFill = True
 sc2.series.append(s2); sc2.x_axis.number_format = '0%'; sc2.y_axis.number_format = '0%'
@@ -470,7 +470,7 @@ for i, u in enumerate(S):
     for col in 'BC': it[f'{col}{r}'].border = BOX; it[f'{col}{r}'].alignment = CENTER
 LD = d0+2+len(S)-1
 it[f'A{LD+1}'] = 'Correlation'; it[f'A{LD+1}'].font = font(bold=True); it[f'B{LD+1}'] = f'=CORREL(B{d0+2}:B{LD},C{d0+2}:C{LD})'; it[f'B{LD+1}'].number_format = '0.00'
-gs = ScatterChart(); gs.title = 'Class growth vs. retention change'; gs.x_axis.title = 'Entering class growth, F18→F24'; gs.y_axis.title = 'Retention change (pts)'
+gs = ScatterChart(); gs.title = 'Retention change in pts (y) vs. entering class growth (x)'; 
 sg = Series(Reference(it, min_col=3, min_row=d0+2, max_row=LD), Reference(it, min_col=2, min_row=d0+2, max_row=LD), title='Universities')
 sg.marker = Marker('circle', size=8); sg.marker.graphicalProperties.solidFill = '2DB88A'; sg.marker.graphicalProperties.line.solidFill = 'FFFFFF'; sg.graphicalProperties.line.noFill = True
 gs.series.append(sg); gs.x_axis.number_format = '0%'; gs.legend = None; gs.width = 19; gs.height = 10; fix_chart(gs)
@@ -585,13 +585,13 @@ for gname, mem in groups:
         r += 1
     spans.append((gname, st, r-1))
 BL = r-1
-bub = BubbleChart(); bub.style = 18; bub.title = 'First-year retention vs. six-year graduation, sized by entering class'
+bub = BubbleChart(); bub.style = 18; bub.title = 'Six-year graduation (y) vs. first-year retention (x); bubble size = entering class'
 for (gname, st, en), col in zip(spans, ['E8590C','1F5FB4','2DB88A','9AA1AD']):
     se = Series(values=Reference(va, min_col=4, min_row=st, max_row=en), xvalues=Reference(va, min_col=3, min_row=st, max_row=en),
                 zvalues=Reference(va, min_col=5, min_row=st, max_row=en), title=gname)
     se.graphicalProperties.solidFill = col; se.graphicalProperties.line.solidFill = 'FFFFFF'
     bub.series.append(se)
-bub.x_axis.title = 'First-year retention'; bub.y_axis.title = 'Six-year graduation'; bub.x_axis.number_format = '0%'; bub.y_axis.number_format = '0%'
+bub.x_axis.number_format = '0%'; bub.y_axis.number_format = '0%'
 bub.x_axis.scaling.min = 0.4; bub.x_axis.scaling.max = 1.0; bub.y_axis.scaling.min = 0.1; bub.y_axis.scaling.max = 1.0
 bub.bubbleScale = 60; bub.width = 20; bub.height = 11; bub.legend.position = 'b'; fix_chart(bub)
 va.add_chart(bub, 'G4')
@@ -617,7 +617,7 @@ wf.series[0].graphicalProperties.noFill = True; wf.series[0].graphicalProperties
 cols_ = ['4A5A52','E8590C','4D9BFF','F4A261','A9D0FF','5EA2EA','1F5FB4','1F4A3A']
 for idx, c_ in enumerate(cols_):
     dp = DataPoint(idx=idx); dp.graphicalProperties.solidFill = c_; dp.graphicalProperties.line.solidFill = c_; wf.series[1].dPt.append(dp)
-wf.dataLabels = DataLabelList(); wf.legend = None; wf.y_axis.scaling.min = 0; wf.y_axis.scaling.max = 100; wf.y_axis.title = 'Students per 100'
+wf.dataLabels = DataLabelList(); wf.legend = None; wf.y_axis.scaling.min = 0; wf.y_axis.scaling.max = 100; 
 wf.width = 20; wf.height = 11; fix_chart(wf)
 wf.series[0].dLbls = None
 from openpyxl.chart.label import DataLabelList as DLL
@@ -633,7 +633,7 @@ for k, (lab, col) in enumerate([('Within 4 years','I'),('Within 5 years','J'),('
         cl_ = chr(66+j) if 66+j <= 90 else 'A'+chr(66+j-26)
         va.cell(row=r, column=2+j, value=f'=RANK({BM(col, chr(34)+u+chr(34))},Benchmark!${col}${FIRST}:${col}${LAST},0)').border = BOX
 KL = k0+4
-bp = LineChart(); bp.title = 'Rank by graduation horizon (Fall 2018 cohort)'
+bp = LineChart(); bp.title = 'Rank among 13 institutions by graduation horizon (Fall 2018 cohort)'
 bp.add_data(Reference(va, min_col=2, max_col=1+len(S), min_row=k0+1, max_row=KL), titles_from_data=True)
 bp.set_categories(Reference(va, min_col=1, min_row=k0+2, max_row=KL))
 for sr, u in zip(bp.series, S):
@@ -644,7 +644,7 @@ for sr, u in zip(bp.series, S):
     else:
         sr.graphicalProperties.line.solidFill = 'B9C3BE'; sr.graphicalProperties.line.width = 15000; sr.marker = Marker('circle', size=5)
         sr.marker.graphicalProperties.solidFill = 'B9C3BE'; sr.marker.graphicalProperties.line.solidFill = 'B9C3BE'
-bp.y_axis.scaling.orientation = 'maxMin'; bp.y_axis.scaling.min = 1; bp.y_axis.scaling.max = 13; bp.y_axis.majorUnit = 1; bp.y_axis.title = 'Rank among 13'
+bp.y_axis.scaling.orientation = 'maxMin'; bp.y_axis.scaling.min = 1; bp.y_axis.scaling.max = 13; bp.y_axis.majorUnit = 1; 
 bp.width = 20; bp.height = 11; bp.legend.position = 'r'; fix_chart(bp)
 va.add_chart(bp, f'A{KL+2}')
 widths(va, {'A':30,'B':16,'C':14,'D':14,'E':14})
@@ -669,7 +669,7 @@ r = 5
 for h_, t_ in sections:
     rm[f'A{r}'] = h_; rm[f'A{r}'].font = font(bold=True, size=11, color='1F4A3A'); rm[f'A{r}'].alignment = Alignment(vertical='top')
     rm[f'B{r}'] = t_; rm[f'B{r}'].font = font(size=10); rm[f'B{r}'].alignment = Alignment(wrap_text=True, vertical='top')
-    rm.row_dimensions[r].height = max(30, 15*(len(t_)//120+1)); r += 1
+    rm.row_dimensions[r].height = 16*(len(t_)//125+1)+8; r += 1
 rm.column_dimensions['A'].width = 22; rm.column_dimensions['B'].width = 120
 for ws in wb.worksheets:
     ws.page_setup.orientation = 'landscape'; ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
