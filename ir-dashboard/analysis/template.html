@@ -133,7 +133,7 @@ footer a{color:var(--ink2)}
     <div class="hero">
       <div class="eyebrow">Institutional Research Case Study</div>
       <h1>Student Success Benchmarking: Ohio's Public Universities</h1>
-      <p class="lede">How do Ohio's 13 public universities compare on first-year retention and graduation, which early signal best predicts completion, and where are the equity gaps? An analysis of federal IPEDS data, written for university leadership.</p>
+      <p class="lede">How do Ohio's 13 public universities compare on first-year retention and graduation, which early signal best predicts completion, and where do completion gaps remain? An analysis of federal IPEDS data, written for university leadership.</p>
       <div class="meta">
         <span class="chip">13 universities</span><span class="chip">Fall 2015–2023 cohorts</span><span class="chip">IPEDS (NCES)</span><span class="chip">Python · SQL · JavaScript</span>
       </div>
@@ -148,7 +148,7 @@ footer a{color:var(--ink2)}
 <section id="question">
   <h2>The question</h2>
   <div class="q">
-    <p>Leadership wants to know where its university stands against Ohio public peers on retention and completion, which early metric best signals future graduation, and which student groups are being left behind.</p>
+    <p>Leadership wants to know where its university stands against Ohio public peers on retention and completion, which early metric best signals future graduation, and where completion gaps remain across student groups.</p>
     <p>Scope: first-time, full-time bachelor's-seeking students at Ohio's 13 public universities with undergraduates (main campuses; NEOMED excluded as graduate-only). The University of Cincinnati is used as the default lens, and any university can be selected below.</p>
   </div>
 </section>
@@ -366,7 +366,7 @@ function scatter(){
     hit.onmouseleave=()=>hideTip(box);hit.onclick=()=>setSel(p.s);
   });
   const p=pts.find(p=>p.s===sel),pred=f.slope*p.x+f.intercept,d=p.y-pred;
-  document.getElementById('so-scatter').innerHTML=`<b>So what:</b> ${sel} retained ${p.x}% of its Fall 2017 cohort and graduated ${p.y}% of it, ${Math.abs(d)<1.5?'in line with':(d>0?Math.abs(d).toFixed(1)+' points above':Math.abs(d).toFixed(1)+' points below')} what its retention predicts. Raising first-year retention is the most direct lever on graduation.`;
+  document.getElementById('so-scatter').innerHTML=`<b>So what:</b> ${sel} retained ${p.x}% of its Fall 2017 cohort and graduated ${p.y}% of it, ${Math.abs(d)<2?'in line with':(d>0?Math.abs(d).toFixed(1)+' points above':Math.abs(d).toFixed(1)+' points below')} what its retention predicts. Raising first-year retention is the most direct lever on graduation.`;
 }
 
 function heat(){
