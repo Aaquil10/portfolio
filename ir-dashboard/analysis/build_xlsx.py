@@ -185,6 +185,11 @@ gb = BarChart(); gb.type = 'bar'; gb.title = 'Entering class growth, Fall 2018 â
 gb.add_data(Reference(bm, min_col=7, min_row=4, max_row=LAST), titles_from_data=True); gb.set_categories(Reference(bm, min_col=1, min_row=FIRST, max_row=LAST))
 gb.y_axis.number_format = '0%'; gb.legend = None; gb.width = 16; gb.height = 10
 gb.series[0].graphicalProperties.solidFill = '4D9BFF'; gb.series[0].invertIfNegative = False
+from openpyxl.chart.marker import DataPoint as _DP
+_neg = {'Akron','Central State','Cleveland State','Kent State','Shawnee State','Toledo','Wright State','Youngstown State'}
+for _i, _u in enumerate(S):
+    if _u in _neg:
+        _d = _DP(idx=_i); _d.invertIfNegative = False; _d.graphicalProperties.solidFill = 'E8590C'; _d.graphicalProperties.line.solidFill = 'E8590C'; gb.series[0].dPt.append(_d)
 gb.dataLabels = DataLabelList(); gb.dataLabels.showVal = True; gb.x_axis.tickLblPos = 'low'; fix_chart(gb)
 bm.add_chart(gb, f'K{rb+10}')
 
@@ -434,6 +439,7 @@ LB = b0+2+len(rorder)-1
 rc = BarChart(); rc.type = 'bar'; rc.grouping = 'clustered'; rc.overlap = 100; rc.title = 'Six-year graduation vs. what retention predicts (pts)'
 rc.add_data(Reference(it, min_col=3, max_col=4, min_row=b0+1, max_row=LB), titles_from_data=True); rc.set_categories(Reference(it, min_col=1, min_row=b0+2, max_row=LB))
 rc.series[0].graphicalProperties.solidFill = '1F5FB4'; rc.series[1].graphicalProperties.solidFill = 'E8590C'
+for _s in rc.series: _s.invertIfNegative = False; _s.graphicalProperties.line.solidFill = _s.graphicalProperties.solidFill
 rc.gapWidth = 40; rc.x_axis.scaling.orientation = 'maxMin'; rc.x_axis.tickLblPos = 'low'; rc.y_axis.number_format = '+0;-0;0'; rc.width = 19; rc.height = 10; rc.legend.position = 'b'; fix_chart(rc)
 it.add_chart(rc, f'G{b0}')
 it[f'A{LB+2}'] = ('Interpretation: Ohio State, Miami and Central State graduate more students than their first-year retention predicts, whereas Shawnee State, '
